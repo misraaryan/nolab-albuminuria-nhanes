@@ -105,6 +105,7 @@ figures/   budget-yield frontier and calibration, ROC/calibration, decision curv
 | `17_benchmark_reclass_asian.py` | EBM and LightGBM benchmark on the frozen pipeline (2021–23 and ten cycles); reclassification at the rule's share with mortality; non-Hispanic Asian diagnosis, group cut-off and intercept-only recalibration |
 | `17c_ebm_curves.py` | Adds the EBM frontier and decile calibration to results/benchmark_reclass_asian.json (refits the step-17 EBM and checks its AUC matches) |
 | `17b_frontier_figure.py` | Figure 1: cases found vs share tested (logistic, XGBoost, EBM, Muntner; every rule as a point) and calibration |
+| `18_weighted_cox_fairness_ppv.py` | Survey-weighted Cox hazard ratios (design bootstrap CI); model refitted without race-ethnicity and income; overall PPV of the keep-the-rule-and-add strategies |
 
 ## How to reproduce
 
@@ -134,6 +135,7 @@ python code/16d_forest_figure.py results figures
 python code/17_benchmark_reclass_asian.py data results   # needs results/strengthen.json and xgb_recal_shap_portable_card.json
 python code/17c_ebm_curves.py data results
 python code/17b_frontier_figure.py results figures
+python code/18_weighted_cox_fairness_ppv.py data results
 python code/07_trace_numbers.py results path/to/main.tex   # needs the paper source
 ```
 

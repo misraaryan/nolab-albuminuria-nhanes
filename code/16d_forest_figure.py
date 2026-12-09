@@ -10,7 +10,7 @@ C = json.load(open(os.path.join(RES, "confirmed_mortality.json")))["confirmed_20
 o["per_cycle"]["valid_2021_2023"]["gain_ci"] = E["gain_rule"]; o["per_cycle"]["valid_2021_2023"]["gain_r2_ci"] = E["gain_R2_age65"]
 o["per_cycle"]["old_2009_2010"]["gain_ci"] = C["gain_model"]
 cyc = list(o["per_cycle"]); lab = [c.split("_", 1)[1].replace("_", "–") for c in cyc]
-fig, axes = plt.subplots(1, 2, figsize=(5.2, 2.75), sharey=True)
+fig, axes = plt.subplots(1, 2, figsize=(5.2, 2.5), sharey=True)
 for ax, key, title in [(axes[0], "gain", "vs diabetes-or-hypertension rule"), (axes[1], "gain_r2", "vs rule + age ≥65")]:
     for i, c in enumerate(cyc):
         v = o["per_cycle"][c]; lo, hi = v[key + "_ci"]; y = len(cyc) - i + 1

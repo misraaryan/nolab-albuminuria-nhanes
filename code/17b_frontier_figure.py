@@ -10,7 +10,7 @@ J = json.load(open(os.path.join(RES, "benchmark_reclass_asian.json")))
 fr, bench = J["D_frontier_2021_2023"], J["C_benchmark_2021_2023"]
 pdv = json.load(open(os.path.join(RES, "plotdata_validation.json")))
 plt.rcParams.update({"font.size": 9})
-fig, ax = plt.subplots(1, 2, figsize=(6.6, 2.85))
+fig, ax = plt.subplots(1, 2, figsize=(6.6, 2.7))
 calx = J.get("calibration_deciles_2021_2023", {})
 lab = {"logistic": "Logistic", "xgboost": "XGBoost", "ebm": "EBM", "muntner": "Muntner 2011"}
 lab = {k: v for k, v in lab.items() if k in fr}

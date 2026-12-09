@@ -183,7 +183,7 @@ Spread in sensitivity across the five main race-ethnic groups: rule 17.2, model 
 | % of adults with albuminuria who later died that would be tested (2,357) | 76.7 | 90.5 | 13.8 (11.8, 15.7) | 92.6 | 93.3 | 0.6 (−1.0, 2.2) |
 | … who later died of heart, cerebrovascular or kidney disease (943) | 80.6 | 93.3 | 12.8 (9.6, 16.1) | 94.9 | 95.2 | 0.4 (−2.1, 2.6) |
 
-Outside the rule: model-flagged 28.9 vs not flagged 3.8 deaths per 1,000 person-years, age/sex HR 1.60 (1.46, 1.76); albuminuria HR 1.76 (1.60, 1.94). Outside rule + age ≥ 65: model-flagged 7.6 vs 2.7, HR 1.91 (1.67, 2.18). Missed cases the model recovers 52.0 vs 7.5 per 1,000 person-years. Unweighted Cox models stratified by cycle; these show risk, not benefit of testing.
+Outside the rule: model-flagged 28.9 vs not flagged 3.8 deaths per 1,000 person-years, age/sex HR 1.95 (1.70, 2.18); albuminuria HR 1.90 (1.67, 2.15). Outside rule + age ≥ 65: model-flagged 7.6 vs 2.7, HR 2.27 (1.93, 2.63). Swapped-in vs swapped-out adults (Table 4): HR 1.93 (1.61, 2.31). Missed cases the model recovers 52.0 vs 7.5 per 1,000 person-years. Survey-weighted Cox models (Breslow ties) stratified by cycle, 95% CI from 1,000 Rao-Wu design bootstrap replicates (script 18); unweighted estimates were 1.60 (1.46, 1.76), 1.76 (1.60, 1.94), 1.91 (1.67, 2.18) and 1.53 (1.30, 1.80). These show risk, not benefit of testing.
 
 ## Figure S1. Decision curves, NHANES 2021–2023
 
@@ -256,6 +256,18 @@ At exactly the logistic model's testing share in each cycle, pooled sensitivity 
 
 Observed prevalence 12.2%; full-model mean prediction 11.5%. Weighted AUC in Asian adults: full model 0.799, card 0.824, rule 0.744. Only 46 cases: CIs are wide. The global-card row uses this script's bootstrap; the paper quotes −29.3 to 6.6 from script 15 (same point estimate, different random draws).
 
+
+## Table S10. Model without race-ethnicity and income, NHANES 2021–2023 (script 18)
+
+| | Full model | Without race-ethnicity and income |
+|---|---|---|
+| Weighted AUC | 0.767 | 0.765 |
+| Adults tested, % | 35.0 | 34.4 |
+| Cases found, % | 73.2 | 71.4 |
+| Gain over the rule, points (95% CI) | 5.2 (1.8, 8.7) | 3.3 (−1.0, 7.5) |
+| Difference vs full model (95% CI) | – | −1.9 (−3.7, 0.0) |
+
+Same settings and equal-share threshold on development out-of-fold predictions; Rao-Wu design bootstrap, 1,000 replicates.
 
 ## TRIPOD+AI reporting checklist
 
