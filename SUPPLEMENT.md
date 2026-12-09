@@ -286,18 +286,18 @@ Where each TRIPOD+AI topic (Collins et al., BMJ 2024;385:e078378) is reported. S
 | Predictors: definition, timing, measurement | 2.3 |
 | Sample size (8,234 development adults, 1,163 cases, for 16 variables / about 25 model terms; no formal calculation) | 3.1, 4 |
 | Missing data: amount and handling (median/mode imputation + indicators; missing-UACR check with inverse-probability weights) | 2.4, 2.6, 3.1, Table S4 |
-| Analytical methods: model type, hyper-parameters, tuning, internal validation (5-fold out-of-fold; nested CV for tuning) | 2.4, 2.5, 3.7 |
-| Class imbalance (none applied; unweighted fit, 14.1% cases; weighted fit as sensitivity) | 2.5, 3.7 |
-| Fairness: performance by sex, age, ethnicity and income | 3.6, 4 (Asian adults), Tables S2, S5, S7, S9 |
+| Analytical methods: model type, hyper-parameters, tuning, internal validation (5-fold out-of-fold; nested CV for tuning) | 2.4, 2.5, 3.5 |
+| Class imbalance (none applied; unweighted fit, 14.1% cases; weighted fit as sensitivity) | 2.5, 3.5 |
+| Fairness: performance by sex, age, ethnicity and income | 3.6, 4 (Asian adults), Tables S2, S5, S7, S9, S10 |
 | Model output (predicted probability; cut-off fixed on development data to match the rule's testing share) | 2.5 |
-| Training vs evaluation data differences (pre- vs post-pandemic; oscillometric vs auscultatory BP before 2017; creatinine bridging before 2007) | 2.1, 2.6, 3.6 |
+| Training vs evaluation data differences (pre- vs post-pandemic; oscillometric vs auscultatory BP before 2017; creatinine bridging before 2007) | 2.1, 2.6, 3.5 |
 | Performance measures: discrimination, calibration, clinical utility, all with design-based CIs | 2.5, 3.2–3.3, 3.5, Figs. 1–2, Table 2, Fig. S1 |
-| Comparison with existing rules/models (DM-or-HTN rule, + measured BP, + HbA1c, broader rules; Muntner tool) | 2.4, 3.3, 3.6, Table 3, Tables S3, S7 |
-| Model specification (full equation) and simplified versions (questionnaire-only, 7-item points card, card without income) | Table S1, 3.5, Table 4, Table S5 |
+| Comparison with existing rules/models (DM-or-HTN rule, + measured BP, + HbA1c, broader rules; Muntner tool) | 2.4, 3.3, 3.5, Table 3, Tables S3, S7 |
+| Model specification (full equation) and simplified versions (questionnaire-only, 7-item points card, card without income) | Table S1, 3.4, Table 5, Table S5 |
 | Explainability (TreeSHAP for tuned XGBoost; EBM; reclassification of who is swapped in and out) | 3.2, 3.3, Tables 2 and 4, Table S6 |
 | Ethics | Data, Code and Ethics statement (NCHS Research Ethics Review Board approval with written consent; public de-identified data) |
 | Funding and conflicts of interest | Acknowledgments (no specific funding) and Disclosure of Interests (no competing interests). |
 | Protocol / registration | *Not registered* |
-| Data and code availability | Data and Code Availability statement; this repository |
+| Data and code availability | Data, Code and Ethics statement; this repository |
 | Patient and public involvement | *None* |
 | Interpretation, limitations, usability, future research | 4, 5 |
