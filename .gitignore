@@ -1,0 +1,11 @@
+# Raw NHANES downloads and participant-level analytic files are not committed
+nhanes_raw/
+data/
+*.xpt
+*.XPT
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+# LaTeX build files

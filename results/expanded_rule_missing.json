@@ -1,0 +1,117 @@
+{
+  "check_auc_weighted_matches_02": 0.7670500349543987,
+  "expanded_rules_point": {
+    "rule": {
+      "train_share_rule": 36.4138909955581,
+      "threshold": 0.09137525118231869,
+      "rule_pct_tested": 35.22310556654376,
+      "rule_sens": 68.04226028459713,
+      "rule_tests_per_case": 4.98085308371071,
+      "model_pct_tested": 35.011672235686376,
+      "model_sens": 73.24501308509208,
+      "model_tests_per_case": 4.599277488027891,
+      "gain": 5.202752800494949
+    },
+    "R1_cvd": {
+      "train_share_rule": 38.63442859708896,
+      "threshold": 0.08631762634070725,
+      "rule_pct_tested": 37.290583939089,
+      "rule_sens": 69.90253372113747,
+      "rule_tests_per_case": 5.132879701019621,
+      "model_pct_tested": 37.495070980902156,
+      "model_sens": 75.3268038448313,
+      "model_tests_per_case": 4.789381794648659,
+      "gain": 5.42427012369383
+    },
+    "R2_age65": {
+      "train_share_rule": 43.661707042492054,
+      "threshold": 0.07672417123092153,
+      "rule_pct_tested": 43.493650993167954,
+      "rule_sens": 76.3599994558694,
+      "rule_tests_per_case": 5.480431678781732,
+      "model_pct_tested": 42.57221530160086,
+      "model_sens": 79.01743004855535,
+      "model_tests_per_case": 5.183918542573868,
+      "gain": 2.657430592685955
+    },
+    "R3_cvd_age65": {
+      "train_share_rule": 44.75027970319429,
+      "threshold": 0.07545434028122362,
+      "rule_pct_tested": 44.581752722841195,
+      "rule_sens": 76.89185111751532,
+      "rule_tests_per_case": 5.5786824571749625,
+      "model_pct_tested": 43.39243061652041,
+      "model_sens": 79.35930736319487,
+      "model_tests_per_case": 5.261031818939629,
+      "gain": 2.467456245679557
+    }
+  },
+  "missing_uacr": {
+    "n_adults": 7768,
+    "n_with_uacr": 5870,
+    "n_without": 1898,
+    "n_without_not_examined": 1745,
+    "n_without_examined": 153,
+    "with_uacr": {
+      "n": 5870,
+      "mean_age": 49.217544131203866,
+      "pct_male": 48.84581835574689,
+      "pct_dm": 11.86190740384651,
+      "pct_htn": 31.94300203880134,
+      "pct_cvd": 9.059877381219353,
+      "pct_rule": 35.73621772847606,
+      "pct_fairpoor": 16.4281041476489,
+      "pct_age65": 22.454704581879025,
+      "pct_pir_lt13": 18.457590859952315
+    },
+    "without_uacr": {
+      "n": 1898,
+      "mean_age": 47.857325709425176,
+      "pct_male": 48.56951583024187,
+      "pct_dm": 9.310746802181349,
+      "pct_htn": 29.873875353746826,
+      "pct_cvd": 8.991154233565274,
+      "pct_rule": 32.52212696315368,
+      "pct_fairpoor": 17.66331203305157,
+      "pct_age65": 23.12700034890855,
+      "pct_pir_lt13": 21.8723616612358
+    },
+    "ipw_model_auc": 0.6324546366338791,
+    "ipw_range": [
+      1.1263398931987205,
+      2.527312828399282
+    ],
+    "ipw_point": {
+      "prev": 10.369211569452185,
+      "auc": 0.7673771263769005,
+      "rule_pct_tested": 34.5235546308988,
+      "rule_sens": 67.57931904135269,
+      "model_pct_tested": 34.86456480062748,
+      "model_sens": 73.3618230394037,
+      "gain": 5.782503998051013
+    }
+  },
+  "design_bootstrap_95ci": {
+    "gain_rule": [
+      1.8066,
+      8.7415
+    ],
+    "gain_R1_cvd": [
+      2.7495,
+      8.1972
+    ],
+    "gain_R2_age65": [
+      -0.334,
+      5.9011
+    ],
+    "gain_R3_cvd_age65": [
+      -0.4191,
+      5.526
+    ],
+    "gain_rule_ipw": [
+      2.547,
+      9.0238
+    ]
+  },
+  "design_bootstrap_B": 1000
+}

@@ -1,0 +1,17 @@
+{"n_train": 8234, "n_valid": 5870,
+ "cv_auc_train": {"logistic": 0.7547912567931239, "xgboost": 0.7536383516021564},
+ "discrimination_validation": {
+  "logistic": {"auc_weighted": 0.7670500349543987, "auc_unweighted": 0.7741492058066153, "auc_ci_weighted_iid": [0.7378277138160237, 0.7945423363399726], "brier": 0.09228079770760703, "mean_pred": 0.10768545253095906, "observed": 0.10393101784911286, "calibration_slope": 1.0527221900037087, "calibration_intercept_unadjusted": 0.04210602671539817},
+  "xgboost": {"auc_weighted": 0.7754336289819328, "auc_unweighted": 0.7734801214720178, "auc_ci_weighted_iid": [0.7537538821528621, 0.8010886174750335], "brier": 0.09179115295410156, "mean_pred": 0.10678901638891257, "observed": 0.10393101784911286, "calibration_slope": 1.015321135520935, "calibration_intercept_unadjusted": 0.020047122612595558},
+  "muntner": {"auc_weighted": 0.7236592074338368, "auc_unweighted": 0.7400298198845492, "auc_ci_weighted_iid": [0.6946870370273355, 0.7511726061464747], "brier": 0.09705955346698139, "mean_pred": 0.10263406236283716, "observed": 0.10393101784911286, "calibration_slope": 1.2636815754832458, "calibration_intercept_unadjusted": 0.5989443478262156},
+  "auc_diff_logistic_minus_muntner_ci_iid": [0.024741510519828452, 0.06072618555351932]},
+ "sens_gain_logistic_vs_rule_dm_or_htn_ci_iid": [1.907486745834299, 8.507046666256905],
+ "sens_gain_logistic_vs_rule_dm_or_htn_or_measured_bp_ci_iid": [1.4821327883430395, 6.673279949239031],
+ "outside_rule": {"pct_population": 64.77689443345625, "prev_albuminuria": 5.127446207213334, "pct_of_all_cases": 31.95773971540286},
+ "cohort_flow": {"train": [["all participants", 15560], ["age >= 20", 9232], ["not pregnant", 9145], ["examined (MEC weight > 0)", 8457], ["UACR available", 8234]],
+                 "valid": [["all participants", 11933], ["age >= 20", 7809], ["not pregnant", 7768], ["examined (MEC weight > 0)", 6023], ["UACR available", 5870]]},
+ "n_albuminuria": {"train": 1163, "valid": 719},
+ "prev_weighted": {"train": 0.10371218385333117, "valid": 0.10393101784911286},
+ "missing_pct_key": {"train": {"pir": 13.75, "sbp": 9.67, "waist": 4.38, "bmi": 1.34}, "valid": {"pir": 12.86, "sbp": 2.71, "waist": 3.95, "bmi": 1.07}},
+ "software": "Python 3.13.14, pandas 3.1.2, numpy 2.5.5, scikit-learn 1.9.1, xgboost 3.4.1, matplotlib 3.11.2 (run on laptop 5 Dec 2026)",
+ "note": "Copied verbatim from laptop run; *_iid CIs are simple bootstrap (not design-based). Design-based CIs in design_bootstrap_hybrid.json"}
