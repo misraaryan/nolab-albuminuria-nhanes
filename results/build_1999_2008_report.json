@@ -1,0 +1,477 @@
+{
+  "old_1999_2000": {
+    "files": {
+      "DEMO.xpt": {
+        "rows": 9965,
+        "missing_vars": []
+      },
+      "BPX.xpt": {
+        "rows": 9282,
+        "missing_vars": []
+      },
+      "BMX.xpt": {
+        "rows": 9282,
+        "missing_vars": []
+      },
+      "BPQ.xpt": {
+        "rows": 6044,
+        "missing_vars": []
+      },
+      "DIQ.xpt": {
+        "rows": 9493,
+        "missing_vars": []
+      },
+      "MCQ.xpt": {
+        "rows": 9493,
+        "missing_vars": []
+      },
+      "SMQ.xpt": {
+        "rows": 4880,
+        "missing_vars": []
+      },
+      "HUQ.xpt": {
+        "rows": 9965,
+        "missing_vars": []
+      }
+    },
+    "albumin_file_vars": [
+      "SEQN",
+      "URXUCR",
+      "URXUCRSI",
+      "URXUMA",
+      "URXUMASI"
+    ],
+    "flow": [
+      [
+        "all participants",
+        9965
+      ],
+      [
+        "age >= 20",
+        4880
+      ],
+      [
+        "not pregnant",
+        4597
+      ],
+      [
+        "examined",
+        4187
+      ],
+      [
+        "UACR available",
+        4067
+      ]
+    ],
+    "n": 4067,
+    "n_albuminuria": 619,
+    "prev_weighted": 0.1099559948721745,
+    "prev_weighted_unadj": 0.10493942413917304,
+    "missing_pct": {
+      "educ": 0.27,
+      "pir": 14.16,
+      "bmi": 0.93,
+      "waist": 2.29,
+      "sbp": 3.17,
+      "dbp": 3.17,
+      "sr_htn": 1.16,
+      "sr_dm": 0.07,
+      "chf": 0.49,
+      "chd": 0.69,
+      "mi": 0.3,
+      "stroke": 0.05,
+      "cvd": 0.05,
+      "current_smoker": 0.17,
+      "self_health": 0.12,
+      "hba1c": 4.43
+    }
+  },
+  "old_2001_2002": {
+    "files": {
+      "DEMO_B.xpt": {
+        "rows": 11039,
+        "missing_vars": []
+      },
+      "BPX_B.xpt": {
+        "rows": 10477,
+        "missing_vars": []
+      },
+      "BMX_B.xpt": {
+        "rows": 10477,
+        "missing_vars": []
+      },
+      "BPQ_B.xpt": {
+        "rows": 6634,
+        "missing_vars": []
+      },
+      "DIQ_B.xpt": {
+        "rows": 10470,
+        "missing_vars": []
+      },
+      "MCQ_B.xpt": {
+        "rows": 10470,
+        "missing_vars": []
+      },
+      "SMQ_B.xpt": {
+        "rows": 5411,
+        "missing_vars": []
+      },
+      "HUQ_B.xpt": {
+        "rows": 11039,
+        "missing_vars": []
+      }
+    },
+    "albumin_file_vars": [
+      "SEQN",
+      "URXUCR",
+      "URXUCRSI",
+      "URXUMA",
+      "URXUMASI"
+    ],
+    "flow": [
+      [
+        "all participants",
+        11039
+      ],
+      [
+        "age >= 20",
+        5411
+      ],
+      [
+        "not pregnant",
+        5094
+      ],
+      [
+        "examined",
+        4731
+      ],
+      [
+        "UACR available",
+        4577
+      ]
+    ],
+    "n": 4577,
+    "n_albuminuria": 625,
+    "prev_weighted": 0.09911662348607195,
+    "prev_weighted_unadj": 0.09434826588572673,
+    "missing_pct": {
+      "educ": 0.15,
+      "pir": 6.86,
+      "bmi": 4.98,
+      "waist": 3.91,
+      "sbp": 4.59,
+      "dbp": 4.59,
+      "sr_htn": 1.14,
+      "sr_dm": 0.02,
+      "chf": 0.39,
+      "chd": 0.66,
+      "mi": 0.15,
+      "stroke": 0.15,
+      "cvd": 0.02,
+      "current_smoker": 0.15,
+      "self_health": 0.04,
+      "hba1c": 3.69
+    }
+  },
+  "old_2003_2004": {
+    "files": {
+      "DEMO_C.xpt": {
+        "rows": 10122,
+        "missing_vars": []
+      },
+      "BPX_C.xpt": {
+        "rows": 9643,
+        "missing_vars": []
+      },
+      "BMX_C.xpt": {
+        "rows": 9643,
+        "missing_vars": []
+      },
+      "BPQ_C.xpt": {
+        "rows": 6213,
+        "missing_vars": []
+      },
+      "DIQ_C.xpt": {
+        "rows": 9645,
+        "missing_vars": []
+      },
+      "MCQ_C.xpt": {
+        "rows": 9645,
+        "missing_vars": []
+      },
+      "SMQ_C.xpt": {
+        "rows": 5041,
+        "missing_vars": []
+      },
+      "HUQ_C.xpt": {
+        "rows": 10122,
+        "missing_vars": []
+      }
+    },
+    "albumin_file_vars": [
+      "SEQN",
+      "URXUCR",
+      "URXUCRSI",
+      "URXUMA",
+      "URXUMASI"
+    ],
+    "flow": [
+      [
+        "all participants",
+        10122
+      ],
+      [
+        "age >= 20",
+        5041
+      ],
+      [
+        "not pregnant",
+        4808
+      ],
+      [
+        "examined",
+        4523
+      ],
+      [
+        "UACR available",
+        4379
+      ]
+    ],
+    "n": 4379,
+    "n_albuminuria": 574,
+    "prev_weighted": 0.09589290624433282,
+    "prev_weighted_unadj": 0.09147327538815508,
+    "missing_pct": {
+      "educ": 0.14,
+      "pir": 5.78,
+      "bmi": 1.51,
+      "waist": 4.27,
+      "sbp": 6.67,
+      "dbp": 6.67,
+      "sr_htn": 1.12,
+      "sr_dm": 0.02,
+      "chf": 0.46,
+      "chd": 0.5,
+      "mi": 0.18,
+      "stroke": 0.14,
+      "cvd": 0.05,
+      "current_smoker": 0.09,
+      "self_health": 0.05,
+      "hba1c": 3.43
+    }
+  },
+  "old_2005_2006": {
+    "files": {
+      "DEMO_D.xpt": {
+        "rows": 10348,
+        "missing_vars": []
+      },
+      "BPX_D.xpt": {
+        "rows": 9950,
+        "missing_vars": []
+      },
+      "BMX_D.xpt": {
+        "rows": 9950,
+        "missing_vars": []
+      },
+      "BPQ_D.xpt": {
+        "rows": 6139,
+        "missing_vars": []
+      },
+      "DIQ_D.xpt": {
+        "rows": 9822,
+        "missing_vars": []
+      },
+      "MCQ_D.xpt": {
+        "rows": 9822,
+        "missing_vars": []
+      },
+      "SMQ_D.xpt": {
+        "rows": 7186,
+        "missing_vars": []
+      },
+      "HUQ_D.xpt": {
+        "rows": 10348,
+        "missing_vars": []
+      }
+    },
+    "albumin_file_vars": [
+      "SEQN",
+      "URXCRS",
+      "URXUCR",
+      "URXUMA",
+      "URXUMS"
+    ],
+    "flow": [
+      [
+        "all participants",
+        10348
+      ],
+      [
+        "age >= 20",
+        4979
+      ],
+      [
+        "not pregnant",
+        4643
+      ],
+      [
+        "examined",
+        4448
+      ],
+      [
+        "UACR available",
+        4305
+      ]
+    ],
+    "n": 4305,
+    "n_albuminuria": 585,
+    "prev_weighted": 0.10078516275909655,
+    "prev_weighted_unadj": 0.0962166732260681,
+    "missing_pct": {
+      "educ": 0.09,
+      "pir": 4.46,
+      "bmi": 1.35,
+      "waist": 3.69,
+      "sbp": 4.62,
+      "dbp": 4.62,
+      "sr_htn": 0.3,
+      "sr_dm": 0.12,
+      "chf": 0.3,
+      "chd": 0.53,
+      "mi": 0.19,
+      "stroke": 0.14,
+      "cvd": 0.05,
+      "current_smoker": 0.05,
+      "self_health": 0.07,
+      "hba1c": 4.18
+    }
+  },
+  "old_2007_2008": {
+    "files": {
+      "DEMO_E.xpt": {
+        "rows": 10149,
+        "missing_vars": []
+      },
+      "BPX_E.xpt": {
+        "rows": 9762,
+        "missing_vars": []
+      },
+      "BMX_E.xpt": {
+        "rows": 9762,
+        "missing_vars": []
+      },
+      "BPQ_E.xpt": {
+        "rows": 6546,
+        "missing_vars": []
+      },
+      "DIQ_E.xpt": {
+        "rows": 9666,
+        "missing_vars": []
+      },
+      "MCQ_E.xpt": {
+        "rows": 9666,
+        "missing_vars": []
+      },
+      "SMQ_E.xpt": {
+        "rows": 7145,
+        "missing_vars": []
+      },
+      "HUQ_E.xpt": {
+        "rows": 10149,
+        "missing_vars": []
+      }
+    },
+    "albumin_file_vars": [
+      "SEQN",
+      "URXCRS",
+      "URXUCR",
+      "URXUMA",
+      "URXUMS"
+    ],
+    "flow": [
+      [
+        "all participants",
+        10149
+      ],
+      [
+        "age >= 20",
+        5935
+      ],
+      [
+        "not pregnant",
+        5878
+      ],
+      [
+        "examined",
+        5650
+      ],
+      [
+        "UACR available",
+        5468
+      ]
+    ],
+    "n": 5468,
+    "n_albuminuria": 781,
+    "prev_weighted": 0.10258680721470459,
+    "prev_weighted_unadj": 0.10258680721470459,
+    "missing_pct": {
+      "educ": 0.05,
+      "pir": 9.11,
+      "bmi": 1.13,
+      "waist": 4.13,
+      "sbp": 4.11,
+      "dbp": 4.11,
+      "sr_htn": 0.09,
+      "sr_dm": 0.11,
+      "chf": 0.44,
+      "chd": 0.48,
+      "mi": 0.18,
+      "stroke": 0.33,
+      "cvd": 0.02,
+      "current_smoker": 0.11,
+      "self_health": 0.04,
+      "hba1c": 4.97
+    }
+  },
+  "mort_1999_2000": {
+    "rows": 9965,
+    "eligible": 5445,
+    "deaths": 1675,
+    "no_exam_followup": 472,
+    "median_fu_months": 234.0,
+    "max_fu_months": 249.0
+  },
+  "mort_2001_2002": {
+    "rows": 11039,
+    "eligible": 5987,
+    "deaths": 1624,
+    "no_exam_followup": 401,
+    "median_fu_months": 212.0,
+    "max_fu_months": 229.0
+  },
+  "mort_2003_2004": {
+    "rows": 10122,
+    "eligible": 5610,
+    "deaths": 1420,
+    "no_exam_followup": 317,
+    "median_fu_months": 189.0,
+    "max_fu_months": 205.0
+  },
+  "mort_2005_2006": {
+    "rows": 10348,
+    "eligible": 5561,
+    "deaths": 1027,
+    "no_exam_followup": 229,
+    "median_fu_months": 165.0,
+    "max_fu_months": 180.0
+  },
+  "mort_2007_2008": {
+    "rows": 10149,
+    "eligible": 6219,
+    "deaths": 1126,
+    "no_exam_followup": 230,
+    "median_fu_months": 141.0,
+    "max_fu_months": 159.0
+  }
+}

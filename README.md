@@ -1,0 +1,147 @@
+# No-laboratory targeting of albuminuria testing (NHANES)
+
+Code and aggregate results for the paper:
+
+> **Beyond "Diabetes or Hypertension": A No-Laboratory Model to Target Albuminuria Testing, Temporally Validated in NHANES 2021–2023.**
+> Submitted to ICBEST 2027 (NIT Raipur, Springer).
+
+Albuminuria (urine albumin-to-creatinine ratio, UACR ≥ 30 mg/g) is an early, treatable sign of kidney damage. Guidelines usually limit UACR testing to adults with known **diabetes or hypertension**, so about a third of cases are never looked for. This project asks one practical question:
+
+**If a clinic can afford to test the same number of people, does a short model that needs no blood or urine test find more albuminuria than the guideline rule?**
+
+## Study design at a glance
+
+| | |
+|---|---|
+| Data | US National Health and Nutrition Examination Survey (NHANES), public files |
+| Development | NHANES 2017–March 2020, adults ≥ 20 y, n = 8,234 (1,163 cases) |
+| Temporal validation | NHANES Aug 2021–Aug 2023, n = 5,870 (719 cases), model frozen beforehand |
+| Robustness | All nine earlier NHANES cycles, 1999–2000 to 2015–2016 (ten unseen cycles with 2021–23, n = 50,354), auscultatory BP; public linked mortality to 2019 |
+| Outcome | Spot UACR ≥ 30 mg/g (`URDACT`) |
+| Predictors | 16 questionnaire and check-up items: age, sex, ethnicity, education, income, BMI, waist, blood pressure, self-reported diabetes, borderline diabetes, hypertension, cardiovascular disease, stroke, smoking, self-rated health. **No laboratory values.** |
+| Models | L2 logistic regression (primary), XGBoost, published Muntner 2011 tool (benchmark), questionnaire-only logistic, 7-item integer points score |
+| Comparators | "Test if diabetes or hypertension"; + measured BP ≥ 140/90; + laboratory HbA1c ≥ 6.5 % |
+| Thresholds | Fixed on development out-of-fold predictions to test the **same survey-weighted share of adults** as the rule |
+| Statistics | NHANES examination weights; design-based Rao–Wu bootstrap CIs (PSUs resampled within strata) |
+
+## Key results (NHANES 2021–2023, survey-weighted)
+
+| Strategy | Tested | Cases found (sensitivity) |
+|---|---|---|
+| Rule: diabetes or hypertension | 35.2 % | 68.0 % |
+| No-lab logistic model, same share | 35.0 % | **73.2 %** (gain +5.2, 95 % CI 1.8–8.7) |
+| Rule + HbA1c ≥ 6.5 % | 36.3 % | 69.8 % |
+| No-lab logistic, matched to that rule | 36.2 % | **74.3 %** (gain +4.5, 1.1–8.0) |
+| Questionnaire-only model (no measurements) | 37.1 % | 73.2 % |
+| 7-item points score (≥ 4 points) | 36.1 % | 71.7 % |
+
+- AUC: logistic 0.767 (0.737–0.797), XGBoost 0.775, Muntner tool 0.724, questionnaire-only 0.760, points score 0.760.
+- Calibration slope 1.05; mean predicted 10.8 % vs 10.4 % observed.
+- Twenty years of NHANES (Table S7): in all ten unseen cycles, 1999–2023, the frozen model found more cases than the rule at about the same testing share (pooled gain 6.5, 5.3–7.7; CI above zero in 8 of 10) and more than the rule + age ≥ 65 (pooled 3.4, 2.1–4.5; CI above zero in 5 of 10). Gains were largest before 2007. In 2011–2016 the model stayed calibrated (slopes 0.96–1.00). Almost all of the pooled gain is in adults aged ≥ 65 (under 65: 1.4, −0.3 to 2.9).
+- Sensitivity analyses: survey-weighted fitting gives AUC 0.766 (calibration slope 1.01, gain +3.7); tuning the logistic penalty changes nothing; nested-CV-tuned XGBoost reaches AUC 0.782 but tests more adults and is less well calibrated (slope 1.13).
+- Projected to US adults: about 1.28 million more people with single-sample albuminuria found (0.44–2.14 million) for slightly fewer tests.
+- Confirmed albuminuria (NHANES 2009–10, second first-morning home sample): only 43 % of single-sample cases were confirmed. The frozen model's AUC for confirmed albuminuria was 0.809 (Muntner 0.763); it found 76.7 % vs 74.0 % of confirmed cases while testing fewer adults (30.8 % vs 33.4 %), but with 271 confirmed cases the gain is not significant (2.7, −3.3 to 8.4).
+- Kidney endpoint like Kaysi 2026 (eGFR < 60 or UACR ≥ 30, 2021–23): 73.4 % vs 68.1 % found (gain 5.3, 2.1–8.5).
+- Mortality (1999–2016 cycles, 7,607 deaths to 2019, median 9.9 years): the model would have tested 90.5 % of adults whose albuminuria preceded death, the rule 76.7 % (gain 13.8, 11.8–15.7); the rule + age ≥ 65 tested 92.6 %, so against it the gain is 0.6 (−1.0 to 2.2). Outside the rule, adults the model flags die at 28.9 vs 3.8 per 1,000 person-years (age/sex-adjusted HR 1.60, 1.46–1.76).
+- Testing cost (UACR test only; $49 per test from Cusick et al. 2023, Rs 129–152 from the Indian CGHS rate list): $225 per case found with the model vs $244 with the rule (7.7 % less); about $24.5 million in US test costs saved. Adding the model on top of the rule costs $344–460 per extra case.
+
+### Limitations worth knowing before reuse
+- NHANES 2017–2023 has **one spot urine sample**; single-sample albuminuria overstates persistent albuminuria (in 2009–10 only 43 % were confirmed on a second sample).
+- Gains are concentrated in adults aged 65+; under 65, and within White, Black and Hispanic adults separately, subgroup CIs cross zero.
+- Neither the rule nor the model works well in adults under 45 (model AUC 0.63).
+- Cross-sectional data: detection yield, not outcomes. US data only; transport to other health systems needs separate validation.
+
+## The points score
+
+| Item | Points | Item | Points |
+|---|---|---|---|
+| Age 40–69 y | 1 | Diagnosed diabetes | 4 |
+| Age ≥ 70 y | 3 | Diagnosed hypertension | 2 |
+| Systolic BP 140–159 mmHg | 2 | Cardiovascular disease | 1 |
+| Systolic BP ≥ 160 mmHg | 4 | Self-rated health good | 1 |
+| Income < 1.3 × poverty line | 1 | Self-rated health fair or poor | 2 |
+
+**Test if the total is 4 or more.** The full raw-unit logistic equation is in `results/equation.json` and Table 6 of the paper. This is a research tool, not a validated clinical device.
+
+## Supplementary tables and web calculator
+
+- [SUPPLEMENT.md](SUPPLEMENT.md): Table S1 (raw-unit equation) and Table S2 (subgroup results), referenced in the paper.
+- [calculator/index.html](calculator/index.html): the 7-item points card as a single offline web page (no data leaves the page). Once the repository is public it can be served with GitHub Pages.
+
+## Repository layout
+
+The manuscript itself is not included while it is under review; it will be linked here after publication.
+
+```
+code/      analysis pipeline, run in numeric order
+results/   aggregate outputs (JSON/CSV) behind every number in the paper
+figures/   ROC/calibration and decision-curve figures
+```
+
+| Script | What it does |
+|---|---|
+| `00_download_nhanes.py` | Downloads the public NHANES XPT files from the CDC and checks their headers |
+| `01_build_cohort.py` | Builds the 2017–20 and 2021–23 analytic cohorts; fails loudly if any variable is missing |
+| `02_model_and_compare.py` | Trains logistic/XGBoost, scores the Muntner tool, compares with the rule, decision curves |
+| `03_table1.py` | Survey-weighted baseline table |
+| `04_design_bootstrap_hybrid.py` | Rao–Wu design-bootstrap CIs; rule + model hybrid strategy |
+| `05_figures.py` | Figures 2 and 3 |
+| `06_equation_subgroups.py` | Raw-unit equation and subgroup table |
+| `07_trace_numbers.py` | Checks that every decimal number in the paper source matches a value in `results/` |
+| `08a_build_older_cycles.py` | Builds 2011–2016 cohorts and HbA1c files |
+| `08b_strengthen.py` | Older-cycle validation, questionnaire-only model, points score, HbA1c rule, US projection, subgroup CIs |
+| `09_sensitivity_tuning.py` | Survey-weighted vs unweighted fitting; nested-CV hyperparameter tuning |
+| `10_cost_analysis.py` | Testing-stage cost per case found (US and Indian test prices) |
+| `11a_build_2009_and_mortality.py` | NHANES 2009–10 cohort with the second home urine sample; public linked mortality files 2009–2016 |
+| `11b_confirmed_and_mortality.py` | Frozen model vs rule for confirmed (two-sample) albuminuria; all-cause mortality to 2019 |
+| `12_ckd_endpoint.py` | Frozen model vs rule for eGFR < 60 (CKD-EPI 2021) or UACR ≥ 30 in 2021–23 |
+| `16a_download_1999_2008.py` | Downloads NHANES 1999–2008 files and public linked mortality files 1999–2008 |
+| `16b_build_1999_2008.py` | Builds 1999–2008 cohorts (UACR from albumin/creatinine, pre-2007 creatinine bridged) and mortality file |
+| `16c_twenty_years.py` | Frozen model vs rule and rule + age ≥ 65 in ten cycles 1999–2023; mortality to 2019; equity breakdown |
+| `16d_forest_figure.py` | Figure 3 (forest plot over ten cycles) |
+
+## How to reproduce
+
+```bash
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+
+python code/00_download_nhanes.py nhanes_raw --older    # about 50 public files from wwwn.cdc.gov
+python code/01_build_cohort.py nhanes_raw data
+python code/02_model_and_compare.py data results figures
+python code/03_table1.py data results
+python code/04_design_bootstrap_hybrid.py data results
+python code/05_figures.py results figures
+python code/06_equation_subgroups.py data results
+python code/08a_build_older_cycles.py nhanes_raw data
+python code/08b_strengthen.py data results
+python code/09_sensitivity_tuning.py data results
+python code/10_cost_analysis.py results
+python code/00_download_nhanes.py nhanes_raw --extra
+python code/11a_build_2009_and_mortality.py nhanes_raw data
+python code/11b_confirmed_and_mortality.py data results
+python code/12_ckd_endpoint.py data results nhanes_raw
+python code/16a_download_1999_2008.py nhanes_raw
+python code/16b_build_1999_2008.py nhanes_raw data
+python code/16c_twenty_years.py data results            # needs results/strengthen.json and expanded_rule_missing.json
+python code/16d_forest_figure.py results figures
+python code/07_trace_numbers.py results path/to/main.tex   # needs the paper source
+```
+
+All random steps use seed 2026. Raw NHANES files and participant-level cohort files are not stored here; they are public and are rebuilt by the scripts above.
+
+## Checks built into the pipeline
+- Every downloaded file must start with the SAS transport header; every expected variable must exist.
+- Exclusion flow numbers add up; weighted prevalence (10.4 %) is close to published NHANES estimates.
+- Models refitted in later scripts reproduce the validation AUC of script 02 to every digit.
+- Thresholds are chosen on development data only, never on validation data.
+- `07_trace_numbers.py` confirms that every decimal number in the paper comes from a results file.
+
+## Data source and notes
+NHANES is conducted by the US National Center for Health Statistics (NCHS), CDC: <https://wwwn.cdc.gov/nchs/nhanes/>. In 2017–2023 self-rated health is taken from `HUQ010` (the older `HSD010` item is not released for these cycles). `pandas.read_sas` reads XPORT zero weights as about 5e-79, so examination weights are filtered with `> 1e-6`.
+
+## Citation
+If you use this code, please cite the paper (citation details will be added after publication).
+
+## License
+Code: MIT (see `LICENSE`). NHANES data are public-domain US government data.

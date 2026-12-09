@@ -1,0 +1,90 @@
+{
+ "unit_costs": {
+  "us_usd": 49.0,
+  "us_usd_low": 36.0,
+  "us_usd_high": 64.0,
+  "india_inr_nonnabh": 129.0,
+  "india_inr_nabh": 152.0
+ },
+ "per_strategy": {
+  "rule": {
+   "ppv": 20.076882076092176,
+   "tests_per_case": 4.98085308371071,
+   "cost_per_case_us_usd": 244.06180110182478,
+   "cost_per_case_us_usd_low": 179.31071101358557,
+   "cost_per_case_us_usd_high": 318.77459735748545,
+   "cost_per_case_india_inr_nonnabh": 642.5300477986816,
+   "cost_per_case_india_inr_nabh": 757.0896687240279
+  },
+  "full": {
+   "ppv": 21.742545489004332,
+   "tests_per_case": 4.599277488027891,
+   "cost_per_case_us_usd": 225.36459691336665,
+   "cost_per_case_us_usd_low": 165.57398956900408,
+   "cost_per_case_us_usd_high": 294.353759233785,
+   "cost_per_case_india_inr_nonnabh": 593.3067959555979,
+   "cost_per_case_india_inr_nabh": 699.0901781802394
+  },
+  "questionnaire": {
+   "ppv": 20.50302605968136,
+   "tests_per_case": 4.8773288249702444,
+   "cost_per_case_us_usd": 238.98911242354197,
+   "cost_per_case_us_usd_low": 175.5838376989288,
+   "cost_per_case_us_usd_high": 312.14904479809564,
+   "cost_per_case_india_inr_nonnabh": 629.1754184211616,
+   "cost_per_case_india_inr_nabh": 741.3539813954771
+  },
+  "points": {
+   "ppv": 20.67406719991842,
+   "tests_per_case": 4.83697760256843,
+   "cost_per_case_us_usd": 237.01190252585306,
+   "cost_per_case_us_usd_low": 174.13119369246348,
+   "cost_per_case_us_usd_high": 309.5665665643795,
+   "cost_per_case_india_inr_nonnabh": 623.9701107313275,
+   "cost_per_case_india_inr_nabh": 735.2205955904013
+  }
+ },
+ "model_vs_rule_cost_per_case_saving_pct": 7.660848237638584,
+ "us_projection": {
+  "tests_saved_millions": 0.5000755729390107,
+  "extra_cases_millions": 1.2789117039790006,
+  "test_cost_rule_billion_usd": 4.0821213790996875,
+  "test_cost_model_billion_usd": 4.057617676025676,
+  "test_cost_saved_million_usd": 24.503703074011526,
+  "test_cost_saved_million_usd_low": 18.002720625804386,
+  "test_cost_saved_million_usd_high": 32.00483666809669,
+  "note": "model dominates the rule at the testing stage: more cases found with fewer tests"
+ },
+ "hybrid_incremental": [
+  {
+   "extra_share_target": 5.0,
+   "ppv_among_added": 14.234993301445439,
+   "incr_tests_per_case": 7.024941837510094,
+   "incr_cost_per_case_us_usd": 344.2221500379946,
+   "incr_cost_per_case_us_usd_low": 252.89790615036338,
+   "incr_cost_per_case_us_usd_high": 449.59627760064603,
+   "incr_cost_per_case_india_inr_nonnabh": 906.2174970388022,
+   "incr_cost_per_case_india_inr_nabh": 1067.7911593015344
+  },
+  {
+   "extra_share_target": 10.0,
+   "ppv_among_added": 12.696455950361102,
+   "incr_tests_per_case": 7.876213676554038,
+   "incr_cost_per_case_us_usd": 385.9344701511478,
+   "incr_cost_per_case_us_usd_low": 283.5436923559454,
+   "incr_cost_per_case_us_usd_high": 504.0776752994584,
+   "incr_cost_per_case_india_inr_nonnabh": 1016.0315642754708,
+   "incr_cost_per_case_india_inr_nabh": 1197.1844788362137
+  },
+  {
+   "extra_share_target": 15.0,
+   "ppv_among_added": 10.661076530143877,
+   "incr_tests_per_case": 9.379915782168244,
+   "incr_cost_per_case_us_usd": 459.61587332624396,
+   "incr_cost_per_case_us_usd_low": 337.67696815805675,
+   "incr_cost_per_case_us_usd_high": 600.3146100587676,
+   "incr_cost_per_case_india_inr_nonnabh": 1210.0091358997033,
+   "incr_cost_per_case_india_inr_nabh": 1425.747198889573
+  }
+ ]
+}

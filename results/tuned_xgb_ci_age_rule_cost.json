@@ -1,0 +1,28 @@
+{
+  "auc_logistic": 0.7670500349543987,
+  "auc_xgb_tuned": 0.7819369889590608,
+  "tuned_params": {
+    "subsample": 0.6,
+    "reg_lambda": 10.0,
+    "n_estimators": 800,
+    "min_child_weight": 20,
+    "max_depth": 3,
+    "learning_rate": 0.01,
+    "colsample_bytree": 0.8
+  },
+  "auc_diff_xgb_tuned_minus_logistic": 0.014886954004662112,
+  "auc_diff_ci95_design": [
+    0.006,
+    0.0235
+  ],
+  "broad_rule_vs_model_at_35pct": {
+    "extra_tests_pct_adults": 9.570080487154819,
+    "extra_sens_points": 3.646838032423233,
+    "tests_per_extra_case": 25.249566972195325,
+    "usd_per_extra_case": [
+      908.9844109990318,
+      1237.2287816375708,
+      1615.9722862205008
+    ]
+  }
+}

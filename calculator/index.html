@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7-item albuminuria testing card</title>
+<style>
+  :root { --ink:#1f2328; --muted:#59636e; --line:#d1d9e0; --bg:#ffffff; --panel:#f6f8fa; --accent:#0969da; --yes:#1a7f37; --no:#59636e; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#e6edf3; --muted:#9198a1; --line:#3d444d; --bg:#0d1117; --panel:#151b23; --accent:#4493f8; --yes:#3fb950; --no:#9198a1; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:640px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:1.4rem; margin:0 0 4px; }
+  p.sub { color:var(--muted); margin:0 0 20px; }
+  fieldset { border:1px solid var(--line); border-radius:8px; margin:0 0 12px; padding:12px 14px; }
+  legend { font-weight:600; padding:0 4px; }
+  label { display:flex; justify-content:space-between; gap:12px; padding:6px 0; cursor:pointer; }
+  label span.pts { color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  input { accent-color:var(--accent); margin-right:8px; }
+  .result { position:sticky; bottom:0; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:14px 16px; margin-top:16px; }
+  .score { font-size:2rem; font-weight:700; font-variant-numeric:tabular-nums; }
+  .verdict { font-weight:600; }
+  .verdict.yes { color:var(--yes); } .verdict.no { color:var(--no); }
+  small { color:var(--muted); display:block; margin-top:20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Who should get a urine albumin test?</h1>
+  <p class="sub">7-item points card from a no-laboratory model developed on NHANES 2017–2020 and validated on NHANES 2021–2023 (adults aged 20+). Test if the total is 4 or more.</p>
+
+  <form id="f">
+    <fieldset><legend>Age</legend>
+      <label><span><input type="radio" name="age" value="0" checked>20–39 years</span><span class="pts">0</span></label>
+      <label><span><input type="radio" name="age" value="1">40–69 years</span><span class="pts">+1</span></label>
+      <label><span><input type="radio" name="age" value="3">70 years or older</span><span class="pts">+3</span></label>
+    </fieldset>
+    <fieldset><legend>Systolic blood pressure (one reading)</legend>
+      <label><span><input type="radio" name="sbp" value="0" checked>Below 140 mmHg, or not measured</span><span class="pts">0</span></label>
+      <label><span><input type="radio" name="sbp" value="2">140–159 mmHg</span><span class="pts">+2</span></label>
+      <label><span><input type="radio" name="sbp" value="4">160 mmHg or higher</span><span class="pts">+4</span></label>
+    </fieldset>
+    <fieldset><legend>Diagnoses (told by a doctor)</legend>
+      <label><span><input type="checkbox" name="dm" value="4">Diabetes</span><span class="pts">+4</span></label>
+      <label><span><input type="checkbox" name="htn" value="2">Hypertension</span><span class="pts">+2</span></label>
+      <label><span><input type="checkbox" name="cvd" value="1">Heart disease, heart attack or heart failure</span><span class="pts">+1</span></label>
+    </fieldset>
+    <fieldset><legend>Self-rated health</legend>
+      <label><span><input type="radio" name="sh" value="0" checked>Excellent or very good</span><span class="pts">0</span></label>
+      <label><span><input type="radio" name="sh" value="1">Good</span><span class="pts">+1</span></label>
+      <label><span><input type="radio" name="sh" value="2">Fair or poor</span><span class="pts">+2</span></label>
+    </fieldset>
+    <fieldset><legend>Income</legend>
+      <label><span><input type="checkbox" name="inc" value="1">Family income below 1.3 × the US poverty line</span><span class="pts">+1</span></label>
+    </fieldset>
+  </form>
+
+  <div class="result" aria-live="polite">
+    <div>Total: <span class="score" id="score">0</span> points</div>
+    <div class="verdict no" id="verdict">Below 4: testing not indicated by the card</div>
+  </div>
+
+  <small>For research and teaching only; not a medical device and not a substitute for clinical judgement or guidelines. In NHANES 2021–2023 a cut-off of 4 points tested 36.1% of adults and found 71.7% of single-sample albuminuria cases (urine albumin-to-creatinine ratio ≥30 mg/g), versus 68.0% for testing only people with diabetes or hypertension. The card has not been validated outside the US; the income item uses the US poverty line. Nothing you enter leaves this page.</small>
+</main>
+<script>
+  const f = document.getElementById("f");
+  function update() {
+    let s = 0;
+    for (const el of f.elements) if ((el.type === "radio" || el.type === "checkbox") && el.checked) s += Number(el.value);
+    document.getElementById("score").textContent = s;
+    const v = document.getElementById("verdict");
+    v.className = "verdict " + (s >= 4 ? "yes" : "no");
+    v.textContent = s >= 4 ? "4 or more: offer a urine albumin-to-creatinine ratio test" : "Below 4: testing not indicated by the card";
+  }
+  f.addEventListener("change", update); update();
+</script>
+</body>
+</html>

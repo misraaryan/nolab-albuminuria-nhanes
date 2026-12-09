@@ -1,0 +1,13 @@
+{"check_auc_weighted_matches_02": {"logistic": 0.7670500349543987, "xgboost": 0.7754336289819328, "muntner": 0.7236592074338368},
+ "hybrid_rule_plus_model": [
+  {"extra_share_target": 5.0, "threshold": 0.10863103575230561, "pct_tested": 39.49342908278495, "sensitivity": 73.89114235144561, "rule_sensitivity": 68.04226028459713, "ppv_among_added": 14.234993301445439, "pct_of_missed_cases_recovered": 18.3019266034933},
+  {"extra_share_target": 10.0, "threshold": 0.08527135105138113, "pct_tested": 44.163722565765404, "sensitivity": 78.96432688693402, "rule_sensitivity": 68.04226028459713, "ppv_among_added": 12.696455950361102, "pct_of_missed_cases_recovered": 34.17659289925535},
+  {"extra_share_target": 15.0, "threshold": 0.0719485981525115, "pct_tested": 49.07378281836059, "sensitivity": 82.25006207773647, "rule_sensitivity": 68.04226028459713, "ppv_among_added": 10.661076530143877, "pct_of_missed_cases_recovered": 44.45809346864265}],
+ "design": {"n_strata": 15, "psus_per_stratum": [2]},
+ "design_bootstrap_95ci": {"logistic": [0.7371, 0.7968], "xgboost": [0.7477, 0.8035], "muntner": [0.6923, 0.7558],
+  "auc_diff_log_munt": [0.0241, 0.0623], "auc_diff_xgb_log": [-0.0028, 0.0204], "sens_rule": [63.8472, 72.2882],
+  "sens_log_same_share": [68.3401, 78.1953], "sens_gain_vs_rule": [1.8066, 8.7415], "sens_gain_vs_rule_bp": [1.5254, 6.5336],
+  "hybrid_gain_5": [4.2396, 7.6306], "hybrid_gain_10": [8.9757, 12.8603], "hybrid_gain_15": [12.0819, 16.3093], "prev": [9.5829, 11.3635]},
+ "design_bootstrap_B": 1000,
+ "count_check": {"train_age20_uacr_no_other_filter": 8319, "train_excl_pregnant": 8234, "valid_age20_uacr_no_other_filter": 5910, "valid_excl_pregnant": 5870,
+   "note": "exam-weight step removes nobody with UACR; Kibbi 2024 abstract reports 8,644 (unexplained gap of 325; cite Kibbi for prevalence only)"}}
