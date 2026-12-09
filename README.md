@@ -103,7 +103,8 @@ figures/   budget-yield frontier and calibration, ROC/calibration, decision curv
 | `16c_twenty_years.py` | Frozen model vs rule and rule + age ≥ 65 in ten cycles 1999–2023; mortality to 2019; equity breakdown |
 | `16d_forest_figure.py` | Forest plot over ten cycles |
 | `17_benchmark_reclass_asian.py` | EBM and LightGBM benchmark on the frozen pipeline (2021–23 and ten cycles); reclassification at the rule's share with mortality; non-Hispanic Asian diagnosis, group cut-off and intercept-only recalibration |
-| `17b_frontier_figure.py` | Figure 1: cases found vs share tested (every rule as a point) and calibration |
+| `17c_ebm_curves.py` | Adds the EBM frontier and decile calibration to results/benchmark_reclass_asian.json (refits the step-17 EBM and checks its AUC matches) |
+| `17b_frontier_figure.py` | Figure 1: cases found vs share tested (logistic, XGBoost, EBM, Muntner; every rule as a point) and calibration |
 
 ## How to reproduce
 
@@ -131,6 +132,7 @@ python code/16b_build_1999_2008.py nhanes_raw data
 python code/16c_twenty_years.py data results            # needs results/strengthen.json and expanded_rule_missing.json
 python code/16d_forest_figure.py results figures
 python code/17_benchmark_reclass_asian.py data results   # needs results/strengthen.json and xgb_recal_shap_portable_card.json
+python code/17c_ebm_curves.py data results
 python code/17b_frontier_figure.py results figures
 python code/07_trace_numbers.py results path/to/main.tex   # needs the paper source
 ```
