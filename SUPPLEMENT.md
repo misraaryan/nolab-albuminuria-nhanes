@@ -189,6 +189,74 @@ Outside the rule: model-flagged 28.9 vs not flagged 3.8 deaths per 1,000 person-
 
 Moved from the paper for space: `figures/fig3_decision_curve.pdf`. Both no-lab models had higher net benefit than the guideline at every threshold from 2% to 40%; the Muntner tool was close to the guideline.
 
+## Table S8. Survey-weighted characteristics of the development and validation cohorts (mean or %)
+
+| | 2017–20 all | 2017–20 UACR≥30 | 2017–20 UACR<30 | 2021–23 all | 2021–23 UACR≥30 | 2021–23 UACR<30 |
+|---|---|---|---|---|---|---|
+| n (unweighted) | 8,234 | 1,163 | 7,071 | 5,870 | 719 | 5,151 |
+| Age, years | 48.5 | 56.2 | 47.6 | 48.9 | 58.6 | 47.8 |
+| Male, % | 48.7 | 45.3 | 49.0 | 48.9 | 48.5 | 48.9 |
+| Non-Hispanic Black, % | 11.3 | 14.9 | 10.8 | 10.9 | 14.8 | 10.5 |
+| BMI, kg/m² | 29.8 | 30.9 | 29.7 | 29.7 | 31.1 | 29.5 |
+| Systolic BP, mmHg | 122.1 | 130.6 | 121.1 | 121.2 | 131.6 | 120.0 |
+| Diagnosed diabetes, % | 11.5 | 35.2 | 8.8 | 11.7 | 35.9 | 8.9 |
+| Diagnosed hypertension, % | 32.9 | 58.5 | 29.9 | 31.5 | 59.9 | 28.2 |
+| Meets DM-or-HTN rule, % | 36.4 | 67.3 | 32.8 | 35.2 | 68.0 | 31.4 |
+| Cardiovascular disease, % | 6.8 | 15.7 | 5.7 | 6.8 | 21.2 | 5.1 |
+| Current smoker, % | 16.6 | 16.7 | 16.6 | 14.6 | 17.1 | 14.3 |
+| Fair/poor self-rated health, % | 18.4 | 30.7 | 17.0 | 16.5 | 33.2 | 14.5 |
+
+## Table S9. Model benchmark by cycle, and non-Hispanic Asian adults (script 17)
+
+**(a) Weighted AUC of each frozen model in the ten unseen cycles.** Settings pre-specified; thresholds from development out-of-fold predictions.
+
+| Cycle | Logistic | XGBoost | LightGBM | EBM |
+|---|---|---|---|---|
+| 1999–2000 | 0.725 | 0.718 | 0.718 | 0.728 |
+| 2001–2002 | 0.772 | 0.767 | 0.767 | 0.779 |
+| 2003–2004 | 0.739 | 0.748 | 0.744 | 0.753 |
+| 2005–2006 | 0.752 | 0.751 | 0.751 | 0.764 |
+| 2007–2008 | 0.752 | 0.763 | 0.757 | 0.770 |
+| 2009–2010 | 0.738 | 0.744 | 0.738 | 0.750 |
+| 2011–2012 | 0.748 | 0.747 | 0.746 | 0.760 |
+| 2013–2014 | 0.733 | 0.750 | 0.745 | 0.753 |
+| 2015–2016 | 0.736 | 0.727 | 0.726 | 0.741 |
+| 2021–2023 | 0.767 | 0.775 | 0.779 | 0.785 |
+
+At exactly the logistic model's testing share in each cycle, pooled sensitivity was 66.4% (logistic), 66.6% (XGBoost), 65.9% (LightGBM) and 67.2% (EBM).
+
+**(b) Why the 7-item card (no income item) under-selects non-Hispanic Asian adults, 2021–2023.**
+
+| | Asian adults | All adults |
+|---|---|---|
+| n (cases) | 327 (46) | 5870 (719) |
+| Albuminuria prevalence, % | 12.2 | 10.4 |
+| Mean predicted risk, full logistic model, % | 11.5 | 10.8 |
+| Tested by DM/HTN rule, % | 28.7 | 35.2 |
+| Mean age, years | 44.5 | 48.9 |
+| Aged ≥65, % | 14.6 | 22.4 |
+| Mean BMI | 25.0 | 29.7 |
+| Diagnosed diabetes, % | 9.1 | 11.7 |
+| Diagnosed hypertension, % | 26.2 | 31.5 |
+| Cardiovascular disease, % | 3.4 | 6.8 |
+| Fair/poor health, % | 13.1 | 16.5 |
+| Mean card score, points | 2.6 | 3.2 |
+
+**(c) Fixes fitted on 2017–2020 Asian adults (n=998, 135 cases), applied unchanged to 2021–2023 Asian adults.** Group cut-off: matched to the rule's share among development Asian adults (31.9%). Intercept-only recalibration: logit shift so mean predicted risk equals observed prevalence among development Asian adults (full model shift -0.01; card shift +0.18 logit = +1 point at 0.24 logit per point).
+
+| Strategy | Tested, % | Cases found, % | Gain vs rule (95% CI) |
+|---|---|---|---|
+| DM/HTN rule | 28.7 | 71.7 | – |
+| Full logistic, global threshold | 34.6 | 80.3 | 8.6 (1.1 to 18.1) |
+| Full logistic, group threshold | 24.0 | 66.8 | -4.8 (-20.0 to 7.3) |
+| Full logistic, intercept-recalibrated | 34.6 | 80.3 | 8.6 (1.1 to 18.1) |
+| Card, global cut-off (≥4) | 25.2 | 62.6 | -9.1 (-31.0 to 6.1) |
+| Card, group cut-off | 25.2 | 62.6 | -9.1 (-31.0 to 6.1) |
+| Card, intercept-recalibrated (+1 point) | 33.5 | 80.3 | 8.6 (1.1 to 18.1) |
+
+Observed prevalence 12.2%; full-model mean prediction 11.5%. Weighted AUC in Asian adults: full model 0.799, card 0.824, rule 0.744. Only 46 cases: CIs are wide. The global-card row uses this script's bootstrap; the paper quotes −29.3 to 6.6 from script 15 (same point estimate, different random draws).
+
+
 ## TRIPOD+AI reporting checklist
 
 Where each TRIPOD+AI topic (Collins et al., BMJ 2024;385:e078378) is reported. Section numbers refer to the paper; "S" means this supplement. Items marked *not reported* are stated as gaps, not filled in after the fact.
@@ -200,7 +268,7 @@ Where each TRIPOD+AI topic (Collins et al., BMJ 2024;385:e078378) is reported. S
 | Background, rationale, existing models | 1, Table 1 |
 | Objectives (development and temporal validation; comparison with the guideline rule) | 1 |
 | Data sources, dates, study design (NHANES cross-sectional; 2017–Mar 2020 vs Aug 2021–Aug 2023; 1999–2016 robustness) | 2.1, 2.6 |
-| Participants: eligibility, setting, flow | 2.1, Fig. 1, 3.1 |
+| Participants: eligibility, setting, flow | 2.1, 3.1, Table S8 |
 | Data preparation (pre-processing fitted on development data only) | 2.4 |
 | Outcome definition and how measured (single spot UACR ≥30 mg/g; confirmed = both samples, 2009–10) | 2.2, 2.6 |
 | Predictors: definition, timing, measurement | 2.3 |
@@ -208,13 +276,13 @@ Where each TRIPOD+AI topic (Collins et al., BMJ 2024;385:e078378) is reported. S
 | Missing data: amount and handling (median/mode imputation + indicators; missing-UACR check with inverse-probability weights) | 2.4, 2.6, 3.1, Table S4 |
 | Analytical methods: model type, hyper-parameters, tuning, internal validation (5-fold out-of-fold; nested CV for tuning) | 2.4, 2.5, 3.7 |
 | Class imbalance (none applied; unweighted fit, 14.1% cases; weighted fit as sensitivity) | 2.5, 3.7 |
-| Fairness: performance by sex, age, ethnicity and income | 3.8, 4 (Asian adults), Tables S2, S5, S7 |
+| Fairness: performance by sex, age, ethnicity and income | 3.6, 4 (Asian adults), Tables S2, S5, S7, S9 |
 | Model output (predicted probability; cut-off fixed on development data to match the rule's testing share) | 2.5 |
 | Training vs evaluation data differences (pre- vs post-pandemic; oscillometric vs auscultatory BP before 2017; creatinine bridging before 2007) | 2.1, 2.6, 3.6 |
-| Performance measures: discrimination, calibration, clinical utility, all with design-based CIs | 2.5, 3.2–3.3, 3.6, 3.10, Figs. 2–3, Fig. S1 |
+| Performance measures: discrimination, calibration, clinical utility, all with design-based CIs | 2.5, 3.2–3.3, 3.5, Figs. 1–2, Table 2, Fig. S1 |
 | Comparison with existing rules/models (DM-or-HTN rule, + measured BP, + HbA1c, broader rules; Muntner tool) | 2.4, 3.3, 3.6, Table 3, Tables S3, S7 |
 | Model specification (full equation) and simplified versions (questionnaire-only, 7-item points card, card without income) | Table S1, 3.5, Table 4, Table S5 |
-| Explainability (TreeSHAP for tuned XGBoost) | 3.7, Table S6 |
+| Explainability (TreeSHAP for tuned XGBoost; EBM; reclassification of who is swapped in and out) | 3.2, 3.3, Tables 2 and 4, Table S6 |
 | Ethics | Data, Code and Ethics statement (NCHS Research Ethics Review Board approval with written consent; public de-identified data) |
 | Funding and conflicts of interest | Acknowledgments (no specific funding) and Disclosure of Interests (no competing interests). |
 | Protocol / registration | *Not registered* |

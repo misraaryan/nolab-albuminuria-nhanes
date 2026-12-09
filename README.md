@@ -39,6 +39,9 @@ Albuminuria (urine albumin-to-creatinine ratio, UACR ≥ 30 mg/g) is an early, t
 - Calibration slope 1.05; mean predicted 10.8 % vs 10.4 % observed.
 - Twenty years of NHANES (Table S7): in all ten unseen cycles, 1999–2023, the frozen model found more cases than the rule at about the same testing share (pooled gain 6.5, 5.3–7.7; CI above zero in 8 of 10) and more than the rule + age ≥ 65 (pooled 3.4, 2.1–4.5; CI above zero in 5 of 10). Gains were largest before 2007. In 2011–2016 the model stayed calibrated (slopes 0.96–1.00). Almost all of the pooled gain is in adults aged ≥ 65 (under 65: 1.4, −0.3 to 2.9).
 - Sensitivity analyses: survey-weighted fitting gives AUC 0.766 (calibration slope 1.01, gain +3.7); tuning the logistic penalty changes nothing; nested-CV-tuned XGBoost reaches AUC 0.782 but tests more adults and is less well calibrated (slope 1.13).
+- Model benchmark (same frozen pipeline, pre-specified settings; Table S9): LightGBM AUC 0.779 and XGBoost 0.775 were not significantly better than logistic regression. An Explainable Boosting Machine (EBM) was: AUC 0.785 (+0.018, 0.008–0.028), best AUC in all ten unseen cycles, same calibration (slope 1.05). In cases found the edge was small: at the exact testing share of the logistic model it found 0.7 points more, in 2021–23 and pooled. Logistic regression stays primary (pre-specified; gives an equation and points card).
+- Reclassification at the 35 % budget: the model adds 7.3 % of adults outside the rule (prevalence 13.5 %, 10.0–17.1; over half under 65, prevalence 9.9 %) and drops 7.5 % inside it, mostly younger adults with controlled hypertension (prevalence 5.9 %, 3.3–8.7). In 1999–2016 those added died at 28.9 vs 5.8 per 1,000 person-years (age/sex-adjusted HR 1.53, 1.30–1.80).
+- Non-Hispanic Asian adults (46 cases): the full model is calibrated (11.5 % predicted, 12.2 % observed) and beats the rule (gain 8.6, 1.1–18.1); the 7-item card under-selects them (25.2 % tested vs 28.7 %). Intercept-only recalibration fitted on 2017–20 Asian adults adds one point and recovers the gain (80.3 % found) while testing 33.5 %.
 - Projected to US adults: about 1.28 million more people with single-sample albuminuria found (0.44–2.14 million) for slightly fewer tests.
 - Confirmed albuminuria (NHANES 2009–10, second first-morning home sample): only 43 % of single-sample cases were confirmed. The frozen model's AUC for confirmed albuminuria was 0.809 (Muntner 0.763); it found 76.7 % vs 74.0 % of confirmed cases while testing fewer adults (30.8 % vs 33.4 %), but with 271 confirmed cases the gain is not significant (2.7, −3.3 to 8.4).
 - Kidney endpoint like Kaysi 2026 (eGFR < 60 or UACR ≥ 30, 2021–23): 73.4 % vs 68.1 % found (gain 5.3, 2.1–8.5).
@@ -75,7 +78,7 @@ The manuscript itself is not included while it is under review; it will be linke
 ```
 code/      analysis pipeline, run in numeric order
 results/   aggregate outputs (JSON/CSV) behind every number in the paper
-figures/   ROC/calibration and decision-curve figures
+figures/   budget-yield frontier and calibration, ROC/calibration, decision curves, twenty-year forest plot
 ```
 
 | Script | What it does |
@@ -98,7 +101,9 @@ figures/   ROC/calibration and decision-curve figures
 | `16a_download_1999_2008.py` | Downloads NHANES 1999–2008 files and public linked mortality files 1999–2008 |
 | `16b_build_1999_2008.py` | Builds 1999–2008 cohorts (UACR from albumin/creatinine, pre-2007 creatinine bridged) and mortality file |
 | `16c_twenty_years.py` | Frozen model vs rule and rule + age ≥ 65 in ten cycles 1999–2023; mortality to 2019; equity breakdown |
-| `16d_forest_figure.py` | Figure 3 (forest plot over ten cycles) |
+| `16d_forest_figure.py` | Forest plot over ten cycles |
+| `17_benchmark_reclass_asian.py` | EBM and LightGBM benchmark on the frozen pipeline (2021–23 and ten cycles); reclassification at the rule's share with mortality; non-Hispanic Asian diagnosis, group cut-off and intercept-only recalibration |
+| `17b_frontier_figure.py` | Figure 1: cases found vs share tested (every rule as a point) and calibration |
 
 ## How to reproduce
 
@@ -125,6 +130,8 @@ python code/16a_download_1999_2008.py nhanes_raw
 python code/16b_build_1999_2008.py nhanes_raw data
 python code/16c_twenty_years.py data results            # needs results/strengthen.json and expanded_rule_missing.json
 python code/16d_forest_figure.py results figures
+python code/17_benchmark_reclass_asian.py data results   # needs results/strengthen.json and xgb_recal_shap_portable_card.json
+python code/17b_frontier_figure.py results figures
 python code/07_trace_numbers.py results path/to/main.tex   # needs the paper source
 ```
 
