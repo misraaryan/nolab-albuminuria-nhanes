@@ -34,10 +34,15 @@ Albuminuria (urine albumin-to-creatinine ratio, UACR ≥ 30 mg/g) is an early, t
 | No-lab logistic, matched to that rule | 36.2 % | **74.3 %** (gain +4.5, 1.1–8.0) |
 | Questionnaire-only model (no measurements) | 37.1 % | 73.2 % |
 | 7-item points score (≥ 4 points) | 36.1 % | 71.7 % |
+| Best 3-item rule chosen on 2017–20: diabetes, age ≥ 65 or BP ≥ 140/90 | 37.0 % | 71.5 % |
+| No-lab logistic, matched to that rule's development share | 34.2 % | 72.9 % (gain +1.4, −1.1 to 4.1) |
+| No-lab logistic without race-ethnicity, same share as the rule | 35.3 % | 73.9 % (gain +5.9, 2.3–9.5) |
 
 - AUC: logistic 0.767 (0.737–0.797), XGBoost 0.775, Muntner tool 0.724, questionnaire-only 0.760, points score 0.760.
 - Calibration slope 1.05; mean predicted 10.8 % vs 10.4 % observed.
 - Twenty years of NHANES (Table S7): in all ten unseen cycles, 1999–2023, the frozen model found more cases than the rule at about the same testing share (pooled gain 6.5, 5.3–7.7; CI above zero in 8 of 10) and more than the rule + age ≥ 65 (pooled 3.4, 2.1–4.5; CI above zero in 5 of 10). Gains were largest before 2007. In 2011–2016 the model stayed calibrated (slopes 0.96–1.00). Almost all of the pooled gain is in adults aged ≥ 65 (under 65: 1.4, −0.3 to 2.9).
+- Is a model needed? Of all 2,047 rules of up to 3 no-lab items, none beat the diabetes-or-hypertension rule within its testing budget on 2017–20 data. The best 3-item rule (diabetes, age ≥ 65 or measured BP ≥ 140/90) recovers most of the model's gain; the model's remaining advantage over it is small but consistent (pooled over ten cycles 1.6, 0.7–2.8; positive in 9 of 10). Most of the gain over the guideline therefore comes from age and measured blood pressure (script 19, Table S15).
+- Without race-ethnicity the model performs the same (gain 5.9 in 2021–23; 6.9 pooled over ten cycles); without race-ethnicity and income, 3.3 (−0.6 to 7.4) in 2021–23 and 6.2 (5.0–7.4) pooled (Table S10).
 - Sensitivity analyses: survey-weighted fitting gives AUC 0.766 (calibration slope 1.01, gain +3.7); tuning the logistic penalty changes nothing; nested-CV-tuned XGBoost reaches AUC 0.782 but tests more adults and is less well calibrated (slope 1.13).
 - Model benchmark (same frozen pipeline, pre-specified settings; Table S9): LightGBM AUC 0.779 and XGBoost 0.775 were not significantly better than logistic regression. An Explainable Boosting Machine (EBM) was: AUC 0.785 (+0.018, 0.008–0.028), best AUC in all ten unseen cycles, same calibration (slope 1.05). In cases found the edge was small: at the exact testing share of the logistic model it found 0.7 points more, in 2021–23 and pooled. Logistic regression stays primary (pre-specified; gives an equation and points card).
 - Reclassification at the 35 % budget: the model adds 7.3 % of adults outside the rule (prevalence 13.5 %, 10.0–17.1; over half under 65, prevalence 9.9 %) and drops 7.5 % inside it, mostly younger adults with controlled hypertension (prevalence 5.9 %, 3.3–8.7). In 1999–2016 those added died at 28.9 vs 5.8 per 1,000 person-years (age/sex-adjusted HR 1.53, 1.30–1.80).
