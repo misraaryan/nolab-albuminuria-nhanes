@@ -1,0 +1,66 @@
+{
+  "rule": {
+    "pct_tested": 35.22310556654375,
+    "sensitivity": 68.04226028459713,
+    "specificity": 68.58344082970284,
+    "ppv": 20.07688207609218,
+    "tests_per_case": 4.980853083710709,
+    "pct_missed": 31.95773971540286
+  },
+  "full": {
+    "pct_tested": 35.011672235686376,
+    "sensitivity": 73.24501308509208,
+    "specificity": 69.42284129999328,
+    "ppv": 21.742545489004332,
+    "tests_per_case": 4.599277488027892,
+    "pct_missed": 26.754986914907924
+  },
+  "no_race": {
+    "pct_tested": 35.34786172270959,
+    "sensitivity": 73.90716143903991,
+    "specificity": 69.1244583183745,
+    "ppv": 21.730441787270063,
+    "tests_per_case": 4.60183925292219,
+    "pct_missed": 26.092838560960097
+  },
+  "no_race_income": {
+    "pct_tested": 34.42478162216998,
+    "sensitivity": 71.38371059867865,
+    "specificity": 69.86191860253975,
+    "ppv": 21.551281811441505,
+    "tests_per_case": 4.640095233078449,
+    "pct_missed": 28.616289401321353
+  },
+  "best3_rule": {
+    "pct_tested": 36.99559984374857,
+    "sensitivity": 71.48311768947916,
+    "specificity": 67.0044525006508,
+    "ppv": 20.081612980660676,
+    "tests_per_case": 4.979679674949599,
+    "pct_missed": 28.516882310520852
+  },
+  "model_at_best3_share": {
+    "pct_tested": 34.176973787140085,
+    "sensitivity": 72.86341748365325,
+    "specificity": 70.31009311332313,
+    "ppv": 22.157518071100746,
+    "tests_per_case": 4.513140852649305,
+    "pct_missed": 27.136582516346746
+  },
+  "card_rule": {
+    "pct_tested": 29.25463803626761,
+    "sensitivity": 64.9520742750117,
+    "specificity": 74.88574730994867,
+    "ppv": 23.075093878941047,
+    "tests_per_case": 4.333676843293917,
+    "pct_missed": 35.04792572498831
+  },
+  "model_at_card_rule_share": {
+    "pct_tested": 28.494902652174606,
+    "sensitivity": 66.72546929510695,
+    "specificity": 75.93928911575252,
+    "ppv": 24.33714557635436,
+    "tests_per_case": 4.10894530281968,
+    "pct_missed": 33.27453070489306
+  }
+}

@@ -257,17 +257,93 @@ At exactly the logistic model's testing share in each cycle, pooled sensitivity 
 Observed prevalence 12.2%; full-model mean prediction 11.5%. Weighted AUC in Asian adults: full model 0.799, card 0.824, rule 0.744. Only 46 cases: CIs are wide. The global-card row uses this script's bootstrap; the paper quotes −29.3 to 6.6 from script 15 (same point estimate, different random draws).
 
 
-## Table S10. Model without race-ethnicity and income, NHANES 2021–2023 (script 18)
+## Table S10. Models without race-ethnicity, and without race-ethnicity and income (scripts 18 and 19)
 
-| | Full model | Without race-ethnicity and income |
+| | Full model | Without race-ethnicity | Without race-ethnicity and income |
+|---|---|---|---|
+| Weighted AUC, 2021–2023 | 0.767 | 0.766 | 0.765 |
+| Calibration slope, 2021–2023 | 1.05 | 1.07 | 1.08 |
+| Adults tested, % | 35.0 | 35.3 | 34.4 |
+| Cases found, % | 73.2 | 73.9 | 71.4 |
+| Gain over the rule, 2021–2023 (95% CI) | 5.2 (1.8, 8.7) | 5.9 (2.3, 9.5) | 3.3 (−0.6, 7.4) |
+| Difference vs full model, 2021–2023 (95% CI) | – | 0.7 (−1.0, 2.3) | −1.9 (−3.9, −0.1) |
+| Gain over the rule, ten cycles pooled (95% CI) | 6.5 (5.2, 7.6) | 6.9 (5.6, 8.0) | 6.2 (5.0, 7.4) |
+| Gain over rule + age ≥65, ten cycles pooled | 3.4 (2.2, 4.6) | 3.2 (2.0, 4.3) | 2.5 (1.4, 3.6) |
+| Cycles with a positive gain over the rule | 10/10 | 10/10 | 10/10 |
+| Gain for confirmed albuminuria, 2009–2010 | 2.7 | 2.2 | 4.1 |
+
+Same settings and equal-share threshold on development out-of-fold predictions; Rao-Wu design bootstrap (1,000 replicates in 2021–2023, 500 pooled). Script 19 re-ran the full model's CIs with new random draws, so its pooled CIs differ from Table S7 in the last digit; the paper quotes the main-analysis CIs for the full model. Script 18's earlier CI for the model without race-ethnicity and income (−1.0, 7.5) is superseded by this run (−0.6, 7.4).
+
+## Table S11. Other learners, NHANES 2021–2023 (scripts 15 and 17; moved from the main text)
+
+| Model | CV AUC 2017–20 | AUC | ΔAUC vs logistic (95% CI) | Slope | Found, % (tested, %) | Ten cycles: gain (tested, %) |
+|---|---|---|---|---|---|---|
+| Logistic (L2) | 0.755 | 0.767 | – | 1.05 | 73.2 (35.0) | 6.5 (32.4) |
+| XGBoost | 0.754 | 0.775 | +0.008 (−0.003, 0.020) | 1.02 | 72.4 (34.9) | 7.5 (33.3) |
+| LightGBM | 0.751 | 0.779 | +0.012 (−0.001, 0.026) | 1.01 | 73.4 (35.1) | 7.3 (33.9) |
+| EBM | 0.760 | 0.785 | +0.018 (0.008, 0.028) | 1.05 | 74.4 (35.7) | 8.7 (33.8) |
+| XGBoost, tuned (30 random settings) | – | 0.782 | +0.015 (0.006, 0.024) | 1.13 | +1.5 (−0.4, 3.2) vs logistic | – |
+
+Guideline testing share. The EBM's +1.2 points partly reflects testing 0.7 points more adults; at the logistic share it found 0.7 more cases (2021–2023 and ten cycles). Platt recalibration did not improve the tuned XGBoost's slope.
+
+## Table S12. Joint kidney outcome, NHANES 2021–2023 (script 12; moved from the main text)
+
+| Outcome | Cases | Rule found, % | Model found, % | Gain (95% CI) | Model AUC |
+|---|---|---|---|---|---|
+| eGFR <60 (CKD-EPI 2021) or UACR ≥30 mg/g | 923 | 68.1 | 73.4 | 5.3 (2.1, 8.5) | 0.786 |
+| eGFR <60 alone | – | 74.0 | 77.4 | 3.5 (−1.2, 8.0) | – |
+
+## Table S13. Testing cost (script 10; moved from the main text)
+
+Cost per UACR test $49 ($36–64; 2021 US dollars; Cusick et al. 2023); India Rs 129–152 (CGHS rate list, item LB246).
+
+| | Guideline | Model at the same share |
 |---|---|---|
-| Weighted AUC | 0.767 | 0.765 |
-| Adults tested, % | 35.0 | 34.4 |
-| Cases found, % | 73.2 | 71.4 |
-| Gain over the rule, points (95% CI) | 5.2 (1.8, 8.7) | 3.3 (−1.0, 7.5) |
-| Difference vs full model (95% CI) | – | −1.9 (−3.7, 0.0) |
+| Cost per case found, US$ | 244 (179–319) | 225 (166–294) |
+| Cost per case found, Rs (US tests-per-case ratios) | 643–757 | 593–699 |
+| US tests, millions | 83.3 | 82.8 |
 
-Same settings and equal-share threshold on development out-of-fold predictions; Rao-Wu design bootstrap, 1,000 replicates.
+The model needs 0.50 million fewer tests nationally (about $24.5 million, $18.0–32.0 million). Adding model-selected adults to the rule costs 7.0–9.4 tests ($344–460) per extra case; moving from the model at 35% to the broadest age-inclusive rule costs about 25 tests ($909–1,616) per extra case. Testing stage only; not a cost-effectiveness analysis.
+
+## Table S14. Who is swapped in and out at the guideline testing share (script 17; moved from the main text)
+
+| Group (rule / model) | Adults, % | Prevalence, % | Share of cases, % | Age ≥65, % | Fair/poor health, % | SBP ≥140, % | Deaths per 1,000 PY |
+|---|---|---|---|---|---|---|---|
+| Tested by both | 27.8 | 23.9 | 63.8 | 46.3 | 32.9 | 28.5 | 30.5 |
+| Swapped in (− / +) | 7.3 | 13.5 (10.0–17.1) | 9.4 | 46.4 | 29.5 | 38.9 | 28.9 |
+| Swapped out (+ / −) | 7.5 | 5.9 (3.3–8.7) | 4.2 | 16.6 | 7.4 | 1.0 | 5.8 |
+| Tested by neither | 57.5 | 4.1 | 22.5 | 8.5 | 8.0 | 2.0 | 3.8 |
+
+2021–2023, survey-weighted; mortality columns from 1999–2016 linked to deaths to 2019.
+
+## Table S15. Best simple rule at the guideline's budget (script 19)
+
+All 2,047 'test if any of up to 3 items' rules from 23 no-lab binary items, scored on 2017–2020 only. Budget = the guideline's development share, 36.4%; 765 rules within it.
+
+Top rules within budget, development data (weighted):
+
+| Rule | Items | Tested, % | Cases found, % |
+|---|---|---|---|
+| Diabetes or hypertension (the guideline) | 2 | 36.4 | 67.3 |
+| Diabetes or age ≥65 or BP ≥140/90 | 3 | 35.6 | 65.3 |
+| Diabetes or age ≥75 or SBP ≥130 | 3 | 34.6 | 64.7 |
+| Hypertension or age ≥75 or SBP ≥160 | 3 | 36.4 | 64.0 |
+| Diabetes or age ≥60 or SBP ≥160 | 3 | 35.5 | 63.7 |
+| Diabetes or CVD/stroke or SBP ≥130 | 3 | 35.5 | 63.7 |
+
+With 1 or 2 more points of testing allowed, the best rules only add SBP ≥160 or ≥150 to the guideline.
+
+Validation (frozen rules; model threshold matched to each rule's development share):
+
+| Rule | Data | Rule tested / found, % | Model tested / found, % | Gain (95% CI) |
+|---|---|---|---|---|
+| Diabetes, age ≥65 or BP ≥140/90 | 2021–2023 | 37.0 / 71.5 | 34.2 / 72.9 | 1.4 (−1.1, 4.1) |
+| | ten cycles pooled | 31.9 / 64.3 | 31.6 / 65.9 | 1.6 (0.7, 2.8); RE 2.0 (1.1, 3.0), I² 0%; positive in 9/10 |
+| | confirmed, 2009–2010 | 30.8 / 73.5 | 29.7 / 75.9 | 2.4 (−1.3, 6.6) |
+| Diabetes, age ≥70 or SBP ≥140 | 2021–2023 | 29.3 / 65.0 | 28.5 / 66.7 | 1.8 (−1.4, 5.1) |
+| | ten cycles pooled | 26.5 / 59.5 | 26.0 / 60.4 | 0.9 (−0.2, 2.0) |
+
+In 2021–2023 the model matched to the rule's realised share (37.0%) would find 74.8% (uses test data; sensitivity analysis only). Survey weights: pooling per NCHS guidance (2-year weights / 10; WTMEC4YR for 1999–2002) gives a pooled gain over the guideline of 6.7 vs 6.5 with raw weights.
 
 ## TRIPOD+AI reporting checklist
 
@@ -286,15 +362,16 @@ Where each TRIPOD+AI topic (Collins et al., BMJ 2024;385:e078378) is reported. S
 | Predictors: definition, timing, measurement | 2.3 |
 | Sample size (8,234 development adults, 1,163 cases, for 16 variables / about 25 model terms; no formal calculation) | 3.1, 4 |
 | Missing data: amount and handling (median/mode imputation + indicators; missing-UACR check with inverse-probability weights) | 2.4, 2.6, 3.1, Table S4 |
-| Analytical methods: model type, hyper-parameters, tuning, internal validation (5-fold out-of-fold; nested CV for tuning) | 2.4, 2.5, 3.5 |
-| Class imbalance (none applied; unweighted fit, 14.1% cases; weighted fit as sensitivity) | 2.5, 3.5 |
-| Fairness: performance by sex, age, ethnicity and income | 3.6, 4 (Asian adults), Tables S2, S5, S7, S9, S10 |
+| Analytical methods: model type, hyper-parameters, tuning, internal validation (5-fold out-of-fold; nested CV for tuning) | 2.4, 2.5, 3.6 |
+| Class imbalance (none applied; unweighted fit, 14.1% cases; weighted fit as sensitivity) | 2.5, 3.6 |
+| Fairness: performance by sex, age, ethnicity and income; models without race-ethnicity and income | 3.7, 4, Table 2, Tables S2, S5, S7, S9, S10 |
 | Model output (predicted probability; cut-off fixed on development data to match the rule's testing share) | 2.5 |
-| Training vs evaluation data differences (pre- vs post-pandemic; oscillometric vs auscultatory BP before 2017; creatinine bridging before 2007) | 2.1, 2.6, 3.5 |
-| Performance measures: discrimination, calibration, clinical utility, all with design-based CIs | 2.5, 3.2–3.3, 3.5, Figs. 1–2, Table 2, Fig. S1 |
-| Comparison with existing rules/models (DM-or-HTN rule, + measured BP, + HbA1c, broader rules; Muntner tool) | 2.4, 3.3, 3.5, Table 3, Tables S3, S7 |
-| Model specification (full equation) and simplified versions (questionnaire-only, 7-item points card, card without income) | Table S1, 3.4, Table 5, Table S5 |
-| Explainability (TreeSHAP for tuned XGBoost; EBM; reclassification of who is swapped in and out) | 3.2, 3.3, Tables 2 and 4, Table S6 |
+| Training vs evaluation data differences (pre- vs post-pandemic; oscillometric vs auscultatory BP before 2017; creatinine bridging before 2007) | 2.1, 2.6, 3.6 |
+| Performance measures: discrimination, calibration, clinical utility, all with design-based CIs | 2.5, 3.2–3.3, 3.6, Figs. 1–2, Table 2, Fig. S1 |
+| Comparison with existing rules/models (DM-or-HTN rule, + measured BP, + HbA1c, broader rules; Muntner tool) | 2.4, 3.3, 3.4, 3.6, Table 2, Fig. 2, Tables S3, S7 |
+| Benchmark against the best simple rule (all rules of up to 3 no-lab items, chosen on development data) | 2.4, 3.4, Table 2, Fig. 2C, Table S15 |
+| Model specification (full equation) and simplified versions (questionnaire-only, 7-item points card, card without income) | Table S1, 3.5, Table 3, Table S5 |
+| Explainability (TreeSHAP for tuned XGBoost; EBM; reclassification of who is swapped in and out) | 3.2, 3.3, Tables S6, S11, S14 |
 | Ethics | Data, Code and Ethics statement (NCHS Research Ethics Review Board approval with written consent; public de-identified data) |
 | Funding and conflicts of interest | Acknowledgments (no specific funding) and Disclosure of Interests (no competing interests). |
 | Protocol / registration | *Not registered* |
