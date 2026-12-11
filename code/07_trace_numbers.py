@@ -37,7 +37,7 @@ if os.path.exists(_sp):
         u = _t.get("us_projection_millions")
         if u: add(u["tests_rule"] - u["tests_model"])
 txt = open(TEX).read()
-body = re.sub(r"%.*", "", txt)
+body = re.sub(r"(?<!\\)%.*", "", txt)  # only unescaped % starts a comment (fixed 11 Dec: \\% was cutting lines short)
 nums = re.findall(r"(?<![\w.])-?\d+\.\d+", body)
 bad = sorted({n for n in nums if float(n) not in vals and abs(float(n)) not in vals})
 print(f"{len(nums)} decimal numbers checked; {len(bad)} not traced:", bad)

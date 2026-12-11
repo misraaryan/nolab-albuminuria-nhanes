@@ -106,6 +106,9 @@ figures/   budget-yield frontier and calibration, ROC/calibration, decision curv
 | `17c_ebm_curves.py` | Adds the EBM frontier and decile calibration to results/benchmark_reclass_asian.json (refits the step-17 EBM and checks its AUC matches) |
 | `17b_frontier_figure.py` | Figure 1: cases found vs share tested (logistic, XGBoost, EBM, Muntner; every rule as a point) and calibration |
 | `18_weighted_cox_fairness_ppv.py` | Survey-weighted Cox hazard ratios (design bootstrap CI); model refitted without race-ethnicity and income; overall PPV of the keep-the-rule-and-add strategies |
+| `19_simple_rule_racefree_weights.py` | Best simple rule at the guideline's budget: all 2,047 'test if any of up to 3 items' rules from 23 no-lab items, chosen on 2017–20 only and compared with the frozen model in 2021–23, ten cycles and confirmed albuminuria; models without race-ethnicity (and income) side by side; pooled-weight check (NCHS guidance) and US population check |
+| `19b_forest_figure.py` | Figure 2: forest plot of the model's gain over the DM/HTN rule, the rule + age ≥ 65 and the best 3-item rule in ten cycles |
+| `19c_table_rows.py` | Full Table 2 rows (specificity, PPV, tests per case) for the strategies added in step 19 |
 
 ## How to reproduce
 
@@ -136,6 +139,9 @@ python code/17_benchmark_reclass_asian.py data results   # needs results/strengt
 python code/17c_ebm_curves.py data results
 python code/17b_frontier_figure.py results figures
 python code/18_weighted_cox_fairness_ppv.py data results
+python code/19_simple_rule_racefree_weights.py data results nhanes_raw   # needs results/strengthen.json
+python code/19b_forest_figure.py results figures
+python code/19c_table_rows.py data results nhanes_raw
 python code/07_trace_numbers.py results path/to/main.tex   # needs the paper source
 ```
 
