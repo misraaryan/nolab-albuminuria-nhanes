@@ -2,7 +2,7 @@
 
 Code and aggregate results for the paper:
 
-> **Beyond "Diabetes or Hypertension": A No-Laboratory Model to Target Albuminuria Testing, Temporally Validated in NHANES 2021–2023.**
+> **A No-Laboratory Risk Model for Targeting Albuminuria Testing: Temporal Validation against the Diabetes-or-Hypertension Rule and Simpler Rules.**
 > Submitted to ICBEST 2027 (NIT Raipur, Springer).
 
 Albuminuria (urine albumin-to-creatinine ratio, UACR ≥ 30 mg/g) is an early, treatable sign of kidney damage. Guidelines usually limit UACR testing to adults with known **diabetes or hypertension**, so about a third of cases are never looked for. This project asks one practical question:
@@ -15,7 +15,7 @@ Albuminuria (urine albumin-to-creatinine ratio, UACR ≥ 30 mg/g) is an early, t
 |---|---|
 | Data | US National Health and Nutrition Examination Survey (NHANES), public files |
 | Development | NHANES 2017–March 2020, adults ≥ 20 y, n = 8,234 (1,163 cases) |
-| Temporal validation | NHANES Aug 2021–Aug 2023, n = 5,870 (719 cases), model frozen beforehand |
+| Temporal validation | NHANES Aug 2021–Aug 2023, n = 5,870 (719 cases), model frozen before validation |
 | Robustness | All nine earlier NHANES cycles, 1999–2000 to 2015–2016 (ten unseen cycles with 2021–23, n = 50,354), auscultatory BP; public linked mortality to 2019 |
 | Outcome | Spot UACR ≥ 30 mg/g (`URDACT`) |
 | Predictors | 16 questionnaire and check-up items: age, sex, ethnicity, education, income, BMI, waist, blood pressure, self-reported diabetes, borderline diabetes, hypertension, cardiovascular disease, stroke, smoking, self-rated health. **No laboratory values.** |
@@ -40,18 +40,21 @@ Albuminuria (urine albumin-to-creatinine ratio, UACR ≥ 30 mg/g) is an early, t
 
 - AUC: logistic 0.767 (0.737–0.797), XGBoost 0.775, Muntner tool 0.724, questionnaire-only 0.760, points score 0.760.
 - Calibration slope 1.05; mean predicted 10.8 % vs 10.4 % observed.
-- Twenty years of NHANES (Table S7): in all ten unseen cycles, 1999–2023, the frozen model found more cases than the rule at about the same testing share (pooled gain 6.5, 5.3–7.7; CI above zero in 8 of 10) and more than the rule + age ≥ 65 (pooled 3.4, 2.1–4.5; CI above zero in 5 of 10). Gains were largest before 2007. In 2011–2016 the model stayed calibrated (slopes 0.96–1.00). Almost all of the pooled gain is in adults aged ≥ 65 (under 65: 1.4, −0.3 to 2.9).
-- Is a model needed? Of all 2,047 rules of up to 3 no-lab items, none beat the diabetes-or-hypertension rule within its testing budget on 2017–20 data. The best 3-item rule (diabetes, age ≥ 65 or measured BP ≥ 140/90) recovers most of the model's gain; the model's remaining advantage over it is small but consistent (pooled over ten cycles 1.6, 0.7–2.8; positive in 9 of 10). Most of the gain over the guideline therefore comes from age and measured blood pressure (script 19, Table S15).
-- Without race-ethnicity the model performs the same (gain 5.9 in 2021–23; 6.9 pooled over ten cycles); without race-ethnicity and income, 3.3 (−0.6 to 7.4) in 2021–23 and 6.2 (5.0–7.4) pooled (Table S10).
+- Twenty years of NHANES (SUPPLEMENT.md Table S7): in all ten unseen cycles, 1999–2023, the frozen model found more cases than the rule at about the same testing share (pooled gain 6.5, 5.3–7.7; CI above zero in 8 of 10) and more than the rule + age ≥ 65 (pooled 3.4, 2.1–4.5; CI above zero in 5 of 10). Gains were largest before 2007. In 2011–2016 the model stayed calibrated (slopes 0.96–1.00). Almost all of the pooled gain is in adults aged ≥ 65 (under 65: 1.4, −0.3 to 2.9).
+- Is a model needed? Of all 2,047 rules of up to 3 no-lab items, none beat the diabetes-or-hypertension rule within its testing budget on 2017–20 data. The best 3-item rule (diabetes, age ≥ 65 or measured BP ≥ 140/90) recovers most of the model's gain; the model's remaining advantage over it is small but consistent (pooled over ten cycles 1.6, 0.7–2.8; positive in 9 of 10). Most of the gain over the guideline therefore comes from age and measured blood pressure (script 19, SUPPLEMENT.md Table S15).
+- Without race-ethnicity the model performs the same (gain 5.9 in 2021–23; 6.9 pooled over ten cycles); without race-ethnicity and income, 3.3 (−0.6 to 7.4) in 2021–23 and 6.2 (5.0–7.4) pooled (SUPPLEMENT.md Table S10).
 - Sensitivity analyses: survey-weighted fitting gives AUC 0.766 (calibration slope 1.01, gain +3.7); tuning the logistic penalty changes nothing; nested-CV-tuned XGBoost reaches AUC 0.782 but tests more adults and is less well calibrated (slope 1.13).
-- Model benchmark (same frozen pipeline, pre-specified settings; Table S9): LightGBM AUC 0.779 and XGBoost 0.775 were not significantly better than logistic regression. An Explainable Boosting Machine (EBM) was: AUC 0.785 (+0.018, 0.008–0.028), best AUC in all ten unseen cycles, same calibration (slope 1.05). In cases found the edge was small: at the exact testing share of the logistic model it found 0.7 points more, in 2021–23 and pooled. Logistic regression stays primary (pre-specified; gives an equation and points card).
+- Model benchmark (same frozen pipeline, fixed settings; SUPPLEMENT.md Table S9): LightGBM AUC 0.779 and XGBoost 0.775 were not significantly better than logistic regression. An Explainable Boosting Machine (EBM) was: AUC 0.785 (+0.018, 0.008–0.028), best AUC in all ten unseen cycles, same calibration (slope 1.05). In cases found the edge was small: at the exact testing share of the logistic model it found 0.7 points more, in 2021–23 and pooled. Logistic regression stays primary (chosen at the outset; gives an equation and points card).
 - Reclassification at the 35 % budget: the model adds 7.3 % of adults outside the rule (prevalence 13.5 %, 10.0–17.1; over half under 65, prevalence 9.9 %) and drops 7.5 % inside it, mostly younger adults with controlled hypertension (prevalence 5.9 %, 3.3–8.7). In 1999–2016 those added died at 28.9 vs 5.8 per 1,000 person-years (age/sex-adjusted HR 1.53, 1.30–1.80).
 - Non-Hispanic Asian adults (46 cases): the full model is calibrated (11.5 % predicted, 12.2 % observed) and beats the rule (gain 8.6, 1.1–18.1); the 7-item card under-selects them (25.2 % tested vs 28.7 %). Intercept-only recalibration fitted on 2017–20 Asian adults adds one point and recovers the gain (80.3 % found) while testing 33.5 %.
-- Projected to US adults: about 1.28 million more people with single-sample albuminuria found (0.44–2.14 million) for slightly fewer tests.
 - Confirmed albuminuria (NHANES 2009–10, second first-morning home sample): only 43 % of single-sample cases were confirmed. The frozen model's AUC for confirmed albuminuria was 0.809 (Muntner 0.763); it found 76.7 % vs 74.0 % of confirmed cases while testing fewer adults (30.8 % vs 33.4 %), but with 271 confirmed cases the gain is not significant (2.7, −3.3 to 8.4).
 - Kidney endpoint like Kaysi 2026 (eGFR < 60 or UACR ≥ 30, 2021–23): 73.4 % vs 68.1 % found (gain 5.3, 2.1–8.5).
 - Mortality (1999–2016 cycles, 7,607 deaths to 2019, median 9.9 years): the model would have tested 90.5 % of adults whose albuminuria preceded death, the rule 76.7 % (gain 13.8, 11.8–15.7); the rule + age ≥ 65 tested 92.6 %, so against it the gain is 0.6 (−1.0 to 2.2). Outside the rule, adults the model flags die at 28.9 vs 3.8 per 1,000 person-years (age/sex-adjusted HR 1.60, 1.46–1.76).
 - Testing cost (UACR test only; $49 per test from Cusick et al. 2023, Rs 129–152 from the Indian CGHS rate list): $225 per case found with the model vs $244 with the rule (7.7 % less); about $24.5 million in US test costs saved. Adding the model on top of the rule costs $344–460 per extra case.
+
+- Added in the final version (scripts 20 and 21):
+  - Best 3-item rule at the share it actually tested in 2021–23 (37.0 %): the model finds 74.8 % vs 71.5 %, gain +3.3 (1.3–5.7), with the cut-off re-matched in every bootstrap replicate (`results/best3_realised_share.json`).
+  - Muntner tool within its development age range (≥ 45 y; n = 3,947, 617 cases): AUC 0.759 for the model vs 0.734 (difference 0.025, 0.005–0.043). At equal testing share the DM/HTN rule finds 76.7 % (52.3 % tested), the model 82.6 % (gain +5.9) and the Muntner tool 82.0 % (+5.3); model minus Muntner +0.6 (−3.2 to 4.3), not significant. Applied to all adults with the rule's development share, the Muntner tool finds fewer cases than the rule (−3.2, −7.1 to 1.1) (`results/muntner_age45.json`).
 
 ### Limitations worth knowing before reuse
 - NHANES 2017–2023 has **one spot urine sample**; single-sample albuminuria overstates persistent albuminuria (in 2009–10 only 43 % were confirmed on a second sample).
@@ -69,11 +72,11 @@ Albuminuria (urine albumin-to-creatinine ratio, UACR ≥ 30 mg/g) is an early, t
 | Systolic BP ≥ 160 mmHg | 4 | Self-rated health good | 1 |
 | Income < 1.3 × poverty line | 1 | Self-rated health fair or poor | 2 |
 
-**Test if the total is 4 or more.** The full raw-unit logistic equation is in `results/equation.json` and Table 6 of the paper. This is a research tool, not a validated clinical device.
+**Test if the total is 4 or more.** The full raw-unit logistic equation is in `results/equation.json` and Table 4 of the paper. This is a research tool, not a validated clinical device.
 
 ## Supplementary tables and web calculator
 
-- [SUPPLEMENT.md](SUPPLEMENT.md): Table S1 (raw-unit equation) and Table S2 (subgroup results), referenced in the paper.
+- [SUPPLEMENT.md](SUPPLEMENT.md): extended tables behind the analyses (raw-unit equation, subgroup results, benchmarks, TRIPOD+AI checklist). The paper itself has no supplement; everything it relies on is in the paper or in this repository.
 - [calculator/index.html](calculator/index.html): the 7-item points card as a single offline web page (no data leaves the page). Once the repository is public it can be served with GitHub Pages.
 
 ## Repository layout
@@ -114,6 +117,9 @@ figures/   budget-yield frontier and calibration, ROC/calibration, decision curv
 | `19_simple_rule_racefree_weights.py` | Best simple rule at the guideline's budget: all 2,047 'test if any of up to 3 items' rules from 23 no-lab items, chosen on 2017–20 only and compared with the frozen model in 2021–23, ten cycles and confirmed albuminuria; models without race-ethnicity (and income) side by side; pooled-weight check (NCHS guidance) and US population check |
 | `19b_forest_figure.py` | Figure 2: forest plot of the model's gain over the DM/HTN rule, the rule + age ≥ 65 and the best 3-item rule in ten cycles |
 | `19c_table_rows.py` | Full Table 2 rows (specificity, PPV, tests per case) for the strategies added in step 19 |
+| `20_muntner_age45.py` | Muntner tool vs the model within ages ≥ 45 and in all adults, at equal testing share (design-bootstrap CIs) |
+| `21_best3_realised_share.py` | Model vs the best 3-item rule at the share of adults the rule actually tested in 2021–23 (cut-off re-matched in each bootstrap replicate) |
+| `22_fig1_three_panel.py` | Figure 1 of the final paper: cases found vs share tested, calibration and decision curves |
 
 ## How to reproduce
 
@@ -147,6 +153,9 @@ python code/18_weighted_cox_fairness_ppv.py data results
 python code/19_simple_rule_racefree_weights.py data results nhanes_raw   # needs results/strengthen.json
 python code/19b_forest_figure.py results figures
 python code/19c_table_rows.py data results nhanes_raw
+python code/20_muntner_age45.py data results
+python code/21_best3_realised_share.py data results
+python code/22_fig1_three_panel.py results figures
 python code/07_trace_numbers.py results path/to/main.tex   # needs the paper source
 ```
 
